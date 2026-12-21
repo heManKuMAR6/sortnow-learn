@@ -1,12 +1,12 @@
-# Draft music bed for the 56 s reel: low cinematic pulse (Am9, Fmaj7, Cmaj7, G6) at 90 bpm,
-# dipping to near-silence for the punchline (44-47.5 s) and resolving under the CTA. Needs numpy.
+# Draft music bed for the 58 s reel: low cinematic pulse (Am9, Fmaj7, Cmaj7, G6) at 90 bpm,
+# dipping to near-silence for the 'Wrong question' (38.8-40 s) and resolving under the CTA. Needs numpy.
 import wave, numpy as np
-SR, T = 48000, 56.0
+SR, T = 48000, 58.0
 n = int(SR*T); out = np.zeros((n, 2))
 hz = lambda m: 440*2**((m-69)/12)
 chords = [[45,52,60,64,71],[41,48,57,60,64],[48,55,59,64,67],[43,50,59,64,69]]
 L = 8.0
-for i in range(7):
+for i in range(8):
     ch = chords[i % 4]; s, e = int(i*L*SR), min(n, int(((i+1)*L+1.5)*SR)); tt = np.arange(e-s)/SR
     env = np.minimum(1, tt/1.8)*np.minimum(1, np.maximum(0, (e-s)/SR-tt)/1.5)
     for k, m in enumerate(ch):
@@ -22,7 +22,7 @@ for i in range(7):
 for dl, g in [(.23,.3),(.37,.2)]:
     d = int(dl*SR); out[d:,0] += out[:-d,1]*g; out[d:,1] += out[:-d,0]*g
 tt = np.arange(n)/SR
-gain = 1-.85*np.clip((tt-43.6)/.4,0,1)*np.clip((47.9-tt)/.6,0,1)   # dip at the punchline
+gain = 1-.85*np.clip((tt-38.6)/.3,0,1)*np.clip((40.4-tt)/.5,0,1)   # dip under 'Wrong question'
 out *= gain[:, None]
 f = int(2.5*SR); out[-f:] *= np.linspace(1,0,f)[:,None]; out[:int(.6*SR)] *= np.linspace(0,1,int(.6*SR))[:,None]
 out /= np.abs(out).max()*1.12

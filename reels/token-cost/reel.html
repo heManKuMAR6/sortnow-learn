@@ -6,34 +6,28 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBFBFD
 .a{position:absolute;will-change:transform,opacity;opacity:0}
 #bg{position:absolute;inset:0;background:#FBFBFD;overflow:hidden}
 .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
-.eb{font-family:Outfit;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#FF6F61;font-size:30px;width:1080px;text-align:center}
-.h{font-family:Outfit,Deva,Telu;font-weight:300;color:#1F6F8B;letter-spacing:-.02em;line-height:1.05;width:1080px;text-align:center}
+.eb{font-family:Outfit;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#FF6F61;font-size:32px;width:1080px;text-align:center}
+.h{font-family:Outfit,Deva,Telu;font-weight:300;color:#1F6F8B;letter-spacing:-.02em;line-height:1.08;width:1080px;text-align:center}
 .c{color:#FF6F61}
 .card{background:rgba(255,255,255,.94);border:2px solid #fff;border-radius:44px;box-shadow:0 30px 70px rgba(31,111,139,.16)}
 .lbl{font-family:Outfit;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:24px;color:#6E6E73}
-.sent{font-size:44px;line-height:1.25}
+.sent{font-size:46px;line-height:1.25}
 .tel{font-family:Telu}.dev{font-family:Deva}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .tk{border-radius:12px;padding:8px 12px;font-size:30px;background:#E3F4F7;color:#1F6F8B;white-space:pre;opacity:0}
-.tk.c2{background:#FFE4E0;color:#C2483D}
 .dot{width:38px;height:38px;border-radius:10px;background:#FF6F61;opacity:0}
-.cnt{font-family:Outfit;font-weight:500;font-size:34px}
-.tag{position:absolute;font-family:Outfit;font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#1F6F8B;background:#FFD166;border-radius:30px;padding:10px 20px}
-.pill{background:#fff;border-radius:60px;padding:22px 40px;font-size:40px;box-shadow:0 20px 50px rgba(31,111,139,.15);white-space:nowrap;font-family:Inter,Deva,Telu}
-#cap{position:absolute;left:70px;right:70px;top:1430px;text-align:center;font-family:Outfit;font-weight:500;font-size:50px;line-height:1.2;color:#1D1D1F}
-#cap span{display:inline-block;margin:0 .14em;transition:none}
+.cnt{font-family:Outfit;font-weight:500;font-size:36px}
+.pill{background:#fff;border-radius:60px;padding:24px 44px;font-size:44px;box-shadow:0 20px 50px rgba(31,111,139,.15);white-space:nowrap}
+.ul{position:absolute;left:0;bottom:10px;height:24px;background:#FFD166;border-radius:12px;z-index:-1;opacity:.85;width:0}
+#cap{position:absolute;left:70px;right:70px;top:1440px;text-align:center;font-family:Outfit;font-weight:500;font-size:56px;line-height:1.2;color:#1D1D1F}
+#cap span{display:inline-block;margin:0 .14em}
 #cap .k{color:#FF6F61}
 #draft{position:absolute;left:40px;top:40px;font-family:Outfit;font-weight:500;font-size:22px;letter-spacing:.2em;color:#76767A;opacity:.8}
-.rack{position:absolute;width:150px;height:520px;border-radius:24px;background:linear-gradient(#2A8CAE,#1B607A);box-shadow:0 30px 60px rgba(31,111,139,.25)}
-.led{position:absolute;left:24px;width:102px;height:14px;border-radius:7px;background:#8FDDE7}
-.req{width:260px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:Outfit;font-size:40px;color:#1F6F8B}
-.req svg{width:96px;height:96px}
-.rc{font-family:'Courier New',monospace;font-size:34px;line-height:1.7;color:#1D1D1F;white-space:pre}
 </style></head><body><div id="st">
 <div id="bg"><div class="blob" id="b1" style="width:700px;height:700px;background:#8FDDE7"></div><div class="blob" id="b2" style="width:600px;height:600px;background:#FF6F61;opacity:.2"></div><div class="blob" id="b3" style="width:640px;height:640px;background:#FFD166;opacity:.32"></div></div>
-<div id="draft">DRAFT · NO HIGGSFIELD YET</div>
+<div id="draft">DRAFT v2</div>
 
-<!-- A 0–3: hook -->
+<!-- A 0–4: hook -->
 <div class="a eb" id="aEb" style="top:250px">Same sentence</div>
 <div class="a card" id="aC" style="left:70px;top:320px;width:940px;height:740px">
  <div style="position:absolute;left:50px;top:44px;right:50px">
@@ -50,128 +44,72 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBFBFD
  </div>
  <div class="lbl" style="position:absolute;right:40px;bottom:26px;font-size:20px">GPT-4 tokenizer · cl100k_base</div>
 </div>
-<div class="a" id="aX" style="left:0;top:1100px;width:1080px;text-align:center"><span class="h c" style="font-size:190px;font-weight:500;position:relative">≈6×<span id="aU" style="position:absolute;left:0;bottom:14px;height:26px;background:#FFD166;border-radius:13px;z-index:-1;opacity:.85"></span></span></div>
-<div class="a tag" id="aTag" style="left:90px;top:1000px">your screen recording</div>
+<div class="a" id="aX" style="left:0;top:1100px;width:1080px;text-align:center"><span class="h c" style="font-size:190px;font-weight:500;position:relative">6×<span class="ul" id="aU" style="bottom:14px;height:26px"></span></span></div>
 
-<!-- B 3–7: who AI learned from -->
-<div class="a eb" id="bEb" style="top:260px">Not because Telugu is weaker</div>
-<div class="a h" id="bH" style="top:320px;font-size:96px">Who AI learned from<span class="c">.</span></div>
-<div class="a" id="bBooks" style="left:0;top:520px;width:1080px;height:860px">
- <div id="bEnS" style="position:absolute;left:170px;bottom:120px;width:420px"></div>
- <div id="bTeS" style="position:absolute;left:690px;bottom:120px;width:220px"></div>
- <div class="lbl" style="position:absolute;left:170px;width:420px;bottom:60px;text-align:center;font-size:28px;color:#1F6F8B">English</div>
- <div class="lbl" style="position:absolute;left:690px;width:220px;bottom:60px;text-align:center;font-size:28px;color:#FF6F61">Telugu</div>
-</div>
-<div class="a tag" id="bTag" style="left:330px;top:1340px">3D shot 1 · clay library</div>
+<!-- B 4–9 -->
+<div class="a h" id="b1t" style="top:560px;font-size:96px">Not because Telugu<br>is weaker<span class="c">.</span></div>
+<div class="a h" id="b2t" style="top:860px;font-size:96px">Because of what<br>AI <span style="position:relative">learned from<span class="ul" id="bU"></span></span><span class="c">.</span></div>
 
-<!-- C 7–14: Sanskrit myth → numbers -->
-<div class="a eb" id="cEb" style="top:300px">At a conference</div>
-<div class="a card" id="cQ" style="left:110px;top:380px;width:860px;padding:0;height:420px">
+<!-- C 9–17 -->
+<div class="a eb" id="cEb" style="top:330px">Someone asked me</div>
+<div class="a card" id="cQ" style="left:110px;top:410px;width:860px;height:460px">
  <div style="position:absolute;left:56px;top:20px;font-family:Outfit;font-size:200px;color:#8FDDE7;line-height:1">“</div>
- <div style="position:absolute;left:70px;right:70px;top:140px;font-family:Outfit;font-weight:300;font-size:60px;color:#1F6F8B;line-height:1.15">Sanskrit is the perfect language for computers.</div>
+ <div style="position:absolute;left:70px;right:70px;top:150px;font-family:Outfit;font-weight:300;font-size:62px;color:#1F6F8B;line-height:1.15">Why can't we just use AI models in our native language?</div>
 </div>
-<div class="a" id="cW" style="left:0;top:860px;width:1080px;height:520px">
- <div class="pill dev" id="cw0" style="position:absolute;left:70px;top:0">संस्कृतम्</div>
- <div class="pill" id="cw1" style="position:absolute;left:400px;top:0">English</div>
- <div class="pill tel" id="cw2" style="position:absolute;left:720px;top:0">తెలుగు</div>
- <canvas id="cNum" width="1080" height="560" style="position:absolute;left:0;top:-40px"></canvas>
-</div>
-<div class="a h" id="cH" style="top:330px;font-size:92px">Computers understand<br>numbers<span class="c">.</span></div>
-<div class="a" id="cIds" style="left:0;top:1010px;width:1080px;text-align:center;font-family:'Courier New',monospace;font-size:38px;color:#1F6F8B">[2500, 2392, 382, 306, 922, 4276, 13]</div>
-<div class="a tag" id="cTag" style="left:310px;top:1300px">3D shot 2 · glyphs → numbers</div>
+<div class="a h" id="cH" style="top:330px;font-size:92px">Computers understand<br><span style="position:relative">numbers<span class="ul" id="cU"></span></span><span class="c">.</span></div>
+<div class="a pill tel" id="cw0" style="left:110px;top:720px">తెలుగు</div>
+<div class="a pill dev" id="cw1" style="left:420px;top:720px">हिन्दी</div>
+<div class="a pill" id="cw2" style="left:700px;top:720px">English</div>
+<div class="a" id="cIds" style="left:0;top:740px;width:1080px;text-align:center;font-family:'Courier New',monospace;font-size:44px;color:#1F6F8B;line-height:1.5"></div>
 
-<!-- D 14–26: tokens -->
+<!-- D 17–28 -->
 <div class="a eb" id="dEb" style="top:250px">Step 1 · tokens</div>
-<div class="a h" id="dH" style="top:310px;font-size:84px">Chopped into tokens<span class="c">.</span></div>
+<div class="a h" id="dH" style="top:310px;font-size:84px">Chopped into <span style="position:relative">tokens<span class="ul" id="dU"></span></span><span class="c">.</span></div>
+<div class="a h" id="dH2" style="top:270px;font-size:76px">Same thought<span class="c">.</span><br>More tokens<span class="c">.</span> More cost<span class="c">.</span></div>
 <div class="a card" id="dEn" style="left:70px;top:480px;width:940px;height:300px">
- <div class="lbl" style="position:absolute;left:50px;top:36px">English</div>
- <div id="dEnSent" class="sent" style="position:absolute;left:50px;top:80px;white-space:nowrap"></div>
+ <div class="lbl" style="position:absolute;left:50px;top:36px">English · big pieces</div>
+ <div id="dEnSent" class="sent" style="position:absolute;left:50px;top:84px;white-space:nowrap"></div>
  <div class="cnt" style="position:absolute;right:50px;top:30px;color:#1F6F8B"><span id="dEnN">0</span> tokens</div>
 </div>
 <div class="a card" id="dTe" style="left:70px;top:820px;width:940px;height:520px">
- <div class="lbl" style="position:absolute;left:50px;top:36px">Telugu</div>
- <div class="sent tel" id="dTeSent" style="position:absolute;left:50px;top:80px">ఈ పుస్తకం నా ఇంట్లో ఉంది.</div>
- <div class="chips" id="dTeC" style="position:absolute;left:50px;right:50px;top:190px;gap:9px"></div>
+ <div class="lbl" style="position:absolute;left:50px;top:36px">Telugu · tiny pieces</div>
+ <div class="sent tel" id="dTeSent" style="position:absolute;left:50px;top:84px">ఈ పుస్తకం నా ఇంట్లో ఉంది.</div>
+ <div class="chips" id="dTeC" style="position:absolute;left:50px;right:50px;top:195px;gap:9px"></div>
  <div class="cnt c" style="position:absolute;right:50px;top:30px"><span id="dTeN">0</span> tokens</div>
  <div class="lbl" style="position:absolute;right:40px;bottom:24px;font-size:20px">GPT-4 tokenizer</div>
 </div>
-<!-- train -->
-<div class="a" id="dTr" style="left:0;top:520px;width:1080px;height:820px">
- <div class="lbl" style="position:absolute;left:70px;top:40px;font-size:28px;color:#1F6F8B">English · 7 carriages</div>
- <div id="trEn" style="position:absolute;left:0;top:100px;height:150px;white-space:nowrap"></div>
- <div class="lbl" style="position:absolute;left:70px;top:390px;font-size:28px;color:#FF6F61">Telugu · 41 carriages</div>
- <div id="trTe" style="position:absolute;left:0;top:450px;height:150px;white-space:nowrap"></div>
-</div>
-<div class="a tag" id="dTag" style="left:330px;top:1290px">3D shot 3 · token trains</div>
-<!-- context window -->
-<div class="a" id="dCW" style="left:0;top:560px;width:1080px;height:900px">
- <div class="lbl" style="position:absolute;left:0;width:1080px;text-align:center;top:0;font-size:28px">The AI's working memory</div>
- <div class="card" style="position:absolute;left:150px;top:70px;width:300px;height:640px;overflow:hidden;border-radius:40px">
-  <div id="cwEn" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#8FDDE7,#2A8CAE)"></div>
-  <div style="position:absolute;left:0;right:0;top:40px;text-align:center;font-family:Outfit;font-size:30px;color:#B38A1F" id="cwEnA">room for<br>the answer</div>
- </div>
- <div class="card" style="position:absolute;left:630px;top:70px;width:300px;height:640px;overflow:hidden;border-radius:40px">
-  <div id="cwTe" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#FF9A8F,#FF6F61)"></div>
-  <div style="position:absolute;left:0;right:0;top:22px;text-align:center;font-family:Outfit;font-size:24px;color:#B38A1F" id="cwTeA">room for the answer</div>
- </div>
- <div class="lbl" style="position:absolute;left:150px;width:300px;text-align:center;top:740px;font-size:28px;color:#1F6F8B">English</div>
- <div class="lbl" style="position:absolute;left:630px;width:300px;text-align:center;top:740px;font-size:28px;color:#FF6F61">Telugu</div>
- <div class="cnt" style="position:absolute;left:150px;width:300px;text-align:center;top:790px;color:#1F6F8B">₹ <span id="mEn">0.0</span>×</div>
- <div class="cnt c" style="position:absolute;left:630px;width:300px;text-align:center;top:790px">₹ <span id="mTe">0.0</span>×</div>
-</div>
-<div class="a h" id="dH2" style="top:300px;font-size:72px">Same thought<span class="c">.</span><br>More tokens<span class="c">.</span> More cost<span class="c">.</span></div>
 
-<!-- E 26–33: design choice + rent -->
-<div class="a eb" id="eEb" style="top:280px">Not a flaw in our languages</div>
-<div class="a h" id="eH" style="top:340px;font-size:104px">A design choice<span class="c">.</span></div>
-<div class="a card" id="eP" style="left:90px;top:560px;width:900px;height:460px">
- <div class="lbl" style="position:absolute;left:50px;top:40px">Same Telugu sentence</div>
- <div style="position:absolute;left:50px;top:110px;font-size:36px;color:#6E6E73">GPT-4 tokenizer</div>
- <div class="cnt c" style="position:absolute;right:50px;top:100px;font-size:56px">41</div>
- <div id="eBar1" style="position:absolute;left:50px;top:180px;height:34px;border-radius:17px;background:#FF6F61;width:800px"></div>
- <div style="position:absolute;left:50px;top:270px;font-size:36px;color:#6E6E73">GPT-4o tokenizer <span style="font-size:26px">(more Indian text)</span></div>
- <div class="cnt" style="position:absolute;right:50px;top:260px;font-size:56px;color:#1F6F8B" id="eN2">41</div>
- <div id="eBar2" style="position:absolute;left:50px;top:340px;height:34px;border-radius:17px;background:#2A8CAE;width:800px"></div>
+<!-- E 28–36 -->
+<div class="a eb" id="eEb" style="top:300px">But look</div>
+<div class="a card" id="eP" style="left:90px;top:400px;width:900px;height:560px">
+ <div class="lbl" style="position:absolute;left:50px;top:44px">Same Telugu sentence</div>
+ <div class="sent tel" style="position:absolute;left:50px;top:90px;font-size:40px">ఈ పుస్తకం నా ఇంట్లో ఉంది.</div>
+ <div style="position:absolute;left:50px;top:200px;font-size:36px;color:#6E6E73">Older tokenizer <span style="font-size:26px">(GPT-4)</span></div>
+ <div class="cnt c" style="position:absolute;right:50px;top:188px;font-size:60px">41</div>
+ <div id="eBar1" style="position:absolute;left:50px;top:270px;height:36px;border-radius:18px;background:#FF6F61;width:0"></div>
+ <div style="position:absolute;left:50px;top:370px;font-size:36px;color:#6E6E73">Newer tokenizer <span style="font-size:26px">(GPT-4o)</span></div>
+ <div class="cnt" style="position:absolute;right:50px;top:358px;font-size:60px;color:#1F6F8B" id="eN2">41</div>
+ <div id="eBar2" style="position:absolute;left:50px;top:440px;height:36px;border-radius:18px;background:#2A8CAE;width:0"></div>
 </div>
-<div class="a card" id="eR" style="left:170px;top:560px;width:740px;height:700px;overflow:hidden">
- <div style="position:absolute;left:0;right:0;top:40px;text-align:center" class="lbl">Receipt</div>
- <div id="eRl" class="rc" style="position:absolute;left:60px;top:110px"></div>
- <div style="position:absolute;left:60px;right:60px;top:470px;border-top:4px dashed #E3E3E8"></div>
- <div id="eRt" style="position:absolute;left:60px;right:60px;top:500px;font-family:Outfit;font-size:46px;color:#FF6F61;line-height:1.15;opacity:0">We pay extra to speak our own language.</div>
-</div>
-<div class="a eb" id="eEb2" style="top:280px">Right now</div>
-<div class="a h" id="eH2" style="top:340px;font-size:104px">We rent AI<span class="c">.</span></div>
+<div class="a h" id="eH" style="top:1040px;font-size:96px">The gap is <span style="position:relative">closing<span class="ul" id="eU"></span></span><span class="c">.</span></div>
 
-<!-- F 33–44: can India build -->
-<div class="a" id="fRk" style="left:0;top:500px;width:1080px;height:600px"></div>
-<div class="a tag" id="fTag" style="left:360px;top:1170px">3D shot 4 · GPU racks</div>
-<div class="a eb" id="fEb" style="top:250px">Can India build its own?</div>
-<div class="a h" id="fH" style="top:300px;font-size:120px">Yes<span class="c">.</span></div>
-<div class="a pill" id="fS" style="left:0;top:1080px;margin-left:330px;font-size:36px">Sarvam has started ✓</div>
-<div class="a eb" id="fEb2" style="top:250px;color:#6E6E73">But frontier AI needs</div>
-<div class="a card req" id="fr0" style="left:70px;top:480px"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6F8B" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Clean data</div>
-<div class="a card req" id="fr1" style="left:410px;top:480px"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6F8B" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>GPUs</div>
-<div class="a card req" id="fr2" style="left:750px;top:480px"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6F8B" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Researchers</div>
-<svg class="a" id="fPl" width="1080" height="1920" style="left:0;top:0;opacity:1" viewBox="0 0 1080 1920"><path id="fPath" d="M880 790 C 900 950, 600 1030, 560 1150 S 860 1260, 1110 1060" fill="none" stroke="#FF6F61" stroke-width="7" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/><g id="fPlane"><path d="M-26 -10 L26 0 L-26 10 L-16 0 Z" fill="#FF6F61"/></g></svg>
-<div class="a pill" id="fOf" style="left:560px;top:1200px;font-size:38px;color:#FF6F61">$400K+ offer abroad</div>
+<!-- F 36–45 -->
+<div class="a eb" id="fEb" style="top:420px">So should we</div>
+<div class="a h" id="fQ" style="top:500px;font-size:92px">build AI<br><span style="position:relative">in our own language<svg id="fX" style="position:absolute;left:-10px;top:42%;width:calc(100% + 20px);height:30px;overflow:visible" viewBox="0 0 100 10" preserveAspectRatio="none"><path id="fXp" d="M0 6 Q50 2 100 5" stroke="#FF6F61" stroke-width="5" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span>?</div>
+<div class="a h c" id="fW" style="top:810px;font-size:132px;font-weight:500">Wrong question<span style="color:#1F6F8B">.</span></div>
+<div class="a h" id="fL" style="top:1070px;font-size:64px;color:#6E6E73">Language is just the input<span class="c">.</span><br>The model already speaks it<span class="c">.</span></div>
 
-<!-- G 44–51: punchline -->
-<div class="a h" id="g1" style="top:470px;font-size:96px">We don't lack</div>
-<div class="a h" id="g2" style="top:580px;font-size:170px;font-weight:500">brains<span class="c">.</span></div>
-<div class="a h" id="g3" style="top:850px;font-size:96px">We lack</div>
-<div class="a" id="g4" style="left:0;top:960px;width:1080px;text-align:center"><span class="h c" style="font-size:170px;font-weight:500;position:relative">patience<span id="gU" style="position:absolute;left:0;bottom:14px;height:26px;background:#FFD166;border-radius:13px;z-index:-1;opacity:.85"></span></span></div>
-<div class="a h" id="g5" style="top:1180px;font-size:54px;color:#6E6E73">to pay for brains before the revenue comes<span class="c">.</span></div>
+<!-- G 45–53 -->
+<div class="a eb" id="gEb" style="top:380px">The real question</div>
+<div class="a h" id="g1" style="top:450px;font-size:96px">What will we<br><span style="position:relative">point it at<span class="ul" id="gU"></span></span><span class="c">?</span></div>
+<div class="a h" id="g2" style="top:760px;font-size:64px;color:#6E6E73">Problems humans<br>can't solve alone<span class="c">.</span></div>
+<div class="a h" id="g3" style="top:970px;font-size:150px;font-weight:500">Build that<span class="c">.</span></div>
+<div class="a h" id="g4" style="top:1160px;font-size:64px">In any language<span class="c">.</span></div>
 
-<!-- H 51–56: CTA -->
-<div class="a eb" id="hEb" style="top:330px">Your turn</div>
-<div class="a h" id="hH" style="top:390px;font-size:100px">Comment <span class="c" style="font-weight:500">TOKEN</span><br>+ your language</div>
-<div class="a card" id="hC" style="left:110px;top:720px;width:860px;height:170px">
- <div style="position:absolute;left:36px;top:39px;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#8FDDE7,#2A8CAE)"></div>
- <div style="position:absolute;left:160px;top:34px;font-size:26px;color:#6E6E73">you · now</div>
- <div style="position:absolute;left:160px;top:72px;font-size:48px;font-family:Inter,Deva,Telu"><b>TOKEN</b> <span id="hLang"></span><span id="hCur" style="color:#1F6F8B">|</span></div>
-</div>
-<div class="a" id="hL" style="left:0;top:960px;width:1080px;text-align:center"></div>
-<div class="a" id="hHd" style="left:0;top:1250px;width:1080px;text-align:center;font-family:Outfit;font-weight:500;font-size:44px;color:#1F6F8B">@encode.decode.ai</div>
+<!-- H 53–58: end card -->
+<img class="a" id="hM" src="mark.png" style="left:390px;top:520px;width:300px;height:300px">
+<div class="a h" id="hW" style="top:870px;font-size:110px">sortNow Learn<span class="c">.</span></div>
+<div class="a" id="hF" style="left:0;top:1060px;width:1080px;text-align:center"><span class="pill" id="hBtn" style="display:inline-block;background:#1F6F8B;color:#fff;font-family:Outfit;font-weight:500;font-size:46px;padding:26px 64px">Follow for more like this</span></div>
 
 <div id="cap"></div>
 </div>
@@ -180,143 +118,100 @@ const $=id=>document.getElementById(id);
 const cl=x=>Math.max(0,Math.min(1,x));
 const eo=x=>1-Math.pow(1-cl(x),3);
 const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
-const back=x=>{x=cl(x);const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const back=x=>{x=cl(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const prog=(t,a,d)=>cl((t-a)/d);
-function vis(t,a,b,fi=.35,fo=.3){return Math.min(eo((t-a)/fi),1-eio((t-(b-fo))/fo))}
+// slow, calm fades: in over .7 s, out over .5 s
+function vis(t,a,b,fi=.7,fo=.5){return Math.min(eo((t-a)/fi),1-eio((t-(b-fo))/fo))}
 function set(id,o,x=0,y=0,s=1,r=0){const e=$(id);e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`}
-function rise(id,t,a,b,d=60,s0=1){const p=prog(t,a,.55);set(id,vis(t,a,b),0,d*(1-eo(p)),s0+(1-s0)*eo(p))}
-const S={A:0,B:3,C:7,C2:10.3,D:14,D2:18,D3:21.5,D4:23,E:26,E2:29.5,F:33,F2:36.5,G:44,G2:47.5,H:51,END:56};
+function rise(id,t,a,b,d=50){const p=prog(t,a,.9);set(id,vis(t,a,b),0,d*(1-eo(p)),.97+.03*eo(p))}
+function pop(id,t,a,b){const p=prog(t,a,.8);set(id,vis(t,a,b),0,0,.85+.15*back(p))}
+const uline=(id,t,a)=>$(id).style.width=(100*eio(prog(t,a,.8)))+'%';
+const S={A:0,B:4,C:9,C2:12.6,D:17,D2:21.5,D3:25,E:28,F:36,G:45,G2:49,H:53,END:58};
 
-// real tokens: GPT-4 tokenizer (cl100k_base) via js-tiktoken. English pieces are readable; Telugu's 41 are byte fragments.
+// real tokens, GPT-4 tokenizer (cl100k_base). Telugu's 41 tokens are byte fragments, shown as blocks.
 const EN=["This"," book"," is"," in"," my"," house","."], TE_N=41;
 $('aEn').innerHTML=EN.map(w=>`<div class="tk">${w}</div>`).join('');
 $('aTe').innerHTML=Array.from({length:TE_N},()=>`<div class="dot" style="width:30px;height:30px;border-radius:8px"></div>`).join('');
 $('dEnSent').innerHTML=EN.map(w=>`<span class="dw" style="display:inline-block;white-space:pre">${w}</span>`).join('');
 $('dTeC').innerHTML=Array.from({length:TE_N},()=>`<div class="dot"></div>`).join('');
-// books
-const books=(n,cols,col)=>Array.from({length:n},(_,i)=>`<div class="bk" style="height:${26+(i*37%3)*6}px;margin:0 ${(i*53%5)*6}px 6px ${(i*31%5)*6}px;border-radius:10px;background:${col[i%col.length]};opacity:0"></div>`).join('');
-$('bEnS').innerHTML=books(15,1,['#2A8CAE','#1F6F8B','#8FDDE7','#1B607A']);
-$('bTeS').innerHTML=books(2,1,['#FF6F61','#FF9A8F']);
-// trains
-const train=(n,w,col)=>`<div style="display:inline-block;width:150px;height:120px;border-radius:30px 60px 18px 18px;background:${col};margin-right:10px;vertical-align:bottom"></div>`+Array.from({length:n},()=>`<div style="display:inline-block;width:${w}px;height:${w<80?70:100}px;border-radius:16px;background:${col};opacity:.75;margin-right:10px;vertical-align:bottom"></div>`).join('');
-$('trEn').innerHTML=train(7,110,'#2A8CAE');$('trTe').innerHTML=train(41,56,'#FF6F61');
-// racks
-$('fRk').innerHTML=Array.from({length:5},(_,i)=>`<div class="rack" style="left:${80+i*190}px;top:${40+Math.abs(2-i)*30}px">${Array.from({length:12},(_,j)=>`<div class="led" id="ld${i}_${j}" style="top:${36+j*38}px"></div>`).join('')}</div>`).join('');
-// receipt lines
-const RC=["AI model ........ rented","Trained on ...... English","Built in ........ abroad","Your language .... +extra"];
-const LANGS=["Telugu","Hindi","Tamil","Kannada","Bengali","Marathi","Malayalam","Odia"];
-$('hL').innerHTML=LANGS.map((l,i)=>`<span class="pill" id="hl${i}" style="display:inline-block;margin:10px;font-size:34px;padding:16px 30px;opacity:0">${l}</span>`).join('');
+// "This book is in my house." as numbers (GPT-4o tokenizer IDs)
+$('cIds').innerHTML='This book is in my house.<br><span style="color:#FF6F61">↓</span><br>[2500, 2392, 382, 306, 922, 4276, 13]';
 
-// number rain for scene C
-const nc=$('cNum').getContext('2d');
-function numRain(t,a){nc.clearRect(0,0,1080,560);if(t<a)return;const p=t-a;nc.font='600 34px Courier New';
- for(let i=0;i<60;i++){const col=i%3,x=[150,520,850][col]+((i*73)%140-70),y=60+((i*97)%60)+p*(180+(i*37)%160);
-  if(y>540)continue;nc.globalAlpha=Math.min(1,p*3)*(1-y/560);nc.fillStyle=i%4?'#2A8CAE':'#FF6F61';nc.fillText(String((i*7919+Math.floor(p*12))%100000),x-40,y)}}
-
-// draft captions (evenly spread words; replaced by Whisper timing of the real voiceover)
-const L=[[0,3,"Same sentence. AI charges you 6× more to say it in Telugu."],[3,7,"Not because Telugu is weaker. Because of who AI learned from."],
-[7,10.3,"At a conference, someone told me Sanskrit is the perfect language for computers."],[10.3,14,"Truth? Computers understand no language. Not Sanskrit. Not English. Only numbers."],
-[14,18,"Your sentence gets chopped into tokens."],[18,21.5,"The tokenizer learned mostly from English, so English gets big pieces."],[21.5,23.5,"Hindi and Telugu get shredded into tiny ones."],
-[23.5,26,"Same thought: more tokens, more money, less room for the answer."],[26,29.5,"That's not a flaw in our languages. It's a design choice."],
-[29.5,33,"Right now we rent AI from abroad, and pay extra to speak our own language."],[33,36.5,"Can India build its own? Yes. Sarvam has started."],
-[36.5,40.5,"But it needs clean Indian-language data, serious GPUs,"],[40.5,44,"and researchers we don't lose to four-hundred-thousand-dollar offers abroad."],
-[44,47.5,"We don't lack brains."],[47.5,51,"We lack the patience to pay for brains before the revenue comes."],[51,56,"Comment TOKEN and your language. I'll show you what yours costs."]];
-const KEY=/^(6×|tokens|tokens\.|numbers\.|money,|cost|design|choice\.|rent|extra|brains\.|brains|patience|TOKEN)$/;
-const CH=[]; // break each line into chunks of ≤5 words
-L.forEach(([a,b,s])=>{const w=s.split(' ');const n=Math.ceil(w.length/5);const per=(b-a)/w.length;
- for(let i=0;i<n;i++){const ws=w.slice(i*5,i*5+5);CH.push({a:a+i*5*per,b:a+Math.min(w.length,(i+1)*5)*per,ws,per})}});
-let lastChunk=-1;
+// voiceover lines; captions show 3 words at a time (re-timed to the real voice later)
+const L=[[0,4,"Same sentence. In Telugu, AI used six times more tokens."],[4,9,"Not because Telugu is weaker. Because of what AI learned from."],
+[9,12.6,"Someone asked me: why can't we just use AI models in our native language?"],[12.6,17,"Truth is, computers understand no language. Only numbers."],
+[17,21.5,"Your sentence gets chopped into tokens. English gets big pieces."],[21.5,25,"Telugu gets tiny ones."],[25,28,"Same thought. More tokens. More cost."],
+[28,32,"But look. The newer tokenizer cut the same sentence"],[32,36,"from forty-one tokens to nine. The gap is closing on its own."],
+[36,40,"So should we build AI in our own language? Wrong question."],[40,45,"Language is just the input. The model already speaks it."],
+[45,49,"The real question is: what will we point it at?"],[49,53,"Problems humans can't solve alone. Build that. In any language."],
+[53,58,"Follow for more like this."]];
+const KEY=/^(six|tokens\.|tokens|numbers\.|nine\.|closing|Wrong|question\.|input\.|point|alone\.|Build|that\.)$/;
+const CH=[];L.forEach(([a,b,s])=>{const w=s.split(' ');const per=(b-a)/w.length;
+ for(let i=0;i<w.length;i+=3)CH.push({a:a+i*per,b:a+Math.min(w.length,i+3)*per,ws:w.slice(i,i+3),per})});
+let last=-1;
 function caps(t){const k=CH.findIndex(c=>t>=c.a&&t<c.b);const cap=$('cap');
- if(k!==lastChunk){lastChunk=k;cap.innerHTML=k<0?'':CH[k].ws.map(w=>`<span class="${KEY.test(w)?'k':''}">${w}</span>`).join(' ')}
- if(k<0)return;const c=CH[k];[...cap.children].forEach((e,i)=>{const p=prog(t,c.a+i*c.per,.18);e.style.opacity=.25+.75*eo(p);e.style.transform=`translateY(${12*(1-eo(p))}px) scale(${.96+.04*back(p)})`})}
+ if(k!==last){last=k;cap.innerHTML=k<0?'':CH[k].ws.map(w=>`<span class="${KEY.test(w)?'k':''}">${w}</span>`).join(' ')}
+ if(k<0)return;const c=CH[k];[...cap.children].forEach((e,i)=>{const p=prog(t,c.a+i*c.per,.25);e.style.opacity=.3+.7*eo(p);e.style.transform=`translateY(${10*(1-eo(p))}px)`})}
 
 function setT(t){
- $('b1').style.transform=`translate(${-200+120*Math.sin(t*.5)}px,${-150+80*Math.cos(t*.4)}px)`;
- $('b2').style.transform=`translate(${620+90*Math.cos(t*.45)}px,${700+120*Math.sin(t*.35)}px)`;
- $('b3').style.transform=`translate(${-120+100*Math.sin(t*.3+1)}px,${1350+90*Math.cos(t*.5)}px)`;
+ $('b1').style.transform=`translate(${-200+120*Math.sin(t*.3)}px,${-150+80*Math.cos(t*.25)}px)`;
+ $('b2').style.transform=`translate(${620+90*Math.cos(t*.28)}px,${700+120*Math.sin(t*.22)}px)`;
+ $('b3').style.transform=`translate(${-120+100*Math.sin(t*.2+1)}px,${1350+90*Math.cos(t*.3)}px)`;
  caps(t);
  // A
- set('aEb',vis(t,.05,S.B),0,30*(1-eo(t/.5)));
- const pc=prog(t,.1,.5);set('aC',vis(t,.1,S.B),0,80*(1-eo(pc)),.94+.06*eo(pc));
- [...$('aEn').children].forEach((e,i)=>{const p=prog(t,.45+i*.07,.3);e.style.opacity=eo(p);e.style.transform=`scale(${back(p)})`});
- $('aEnN').textContent=Math.round(7*cl((t-.45)/.5));
- [...$('aTe').children].forEach((e,i)=>{const p=prog(t,.8+i*.022,.25);e.style.opacity=eo(p);e.style.transform=`scale(${back(p)})`});
- $('aTeN').textContent=Math.round(41*cl((t-.8)/.9));
- const px=prog(t,1.75,.45);set('aX',vis(t,1.75,S.B,.2),0,0,1.6-.6*back(px),-6*(1-eo(px)));
- $('aU').style.width=(100*eo(prog(t,2.15,.4)))+'%';
- set('aTag',vis(t,.4,S.B)*.95);
+ set('aEb',vis(t,.05,S.B),0,30*(1-eo(t/.7)));
+ const pc=prog(t,.1,.7);set('aC',vis(t,.1,S.B),0,80*(1-eo(pc)),.95+.05*eo(pc));
+ [...$('aEn').children].forEach((e,i)=>{const p=prog(t,.6+i*.1,.4);e.style.opacity=eo(p);e.style.transform=`scale(${back(p)})`});
+ $('aEnN').textContent=Math.round(7*cl((t-.6)/.7));
+ [...$('aTe').children].forEach((e,i)=>{const p=prog(t,1.3+i*.03,.35);e.style.opacity=eo(p);e.style.transform=`scale(${back(p)})`});
+ $('aTeN').textContent=Math.round(41*cl((t-1.3)/1.25));
+ const px=prog(t,2.7,.6);set('aX',vis(t,2.7,S.B,.35),0,0,1.5-.5*back(px));uline('aU',t,3.1);
  // B
- rise('bEb',t,S.B,S.C,30);rise('bH',t,S.B+.1,S.C,40);
- set('bBooks',vis(t,S.B+.2,S.C),0,0,1+.05*eio(prog(t,S.B+.2,3.6)));
- [...$('bEnS').children].reverse().forEach((e,i)=>{const p=prog(t,S.B+.3+i*.06,.3);e.style.opacity=eo(p);e.style.transform=`translateY(${-60*(1-eo(p))}px)`});
- [...$('bTeS').children].reverse().forEach((e,i)=>{const p=prog(t,S.B+.5+i*.2,.3);e.style.opacity=eo(p);e.style.transform=`translateY(${-60*(1-eo(p))}px)`});
- set('bTag',vis(t,S.B+.4,S.C)*.95);
- // C
- rise('cEb',t,S.C,S.C2,30);const pq=prog(t,S.C+.1,.6);set('cQ',vis(t,S.C+.1,S.C2),0,60*(1-eo(pq)),.92+.08*back(pq),-2*(1-eo(pq)));
- set('cW',vis(t,S.C2-.1,S.D));
- for(let i=0;i<3;i++){const a=S.C2+i*.3,p=prog(t,a,.35),k=prog(t,a+.9,.4);
-  $('cw'+i).style.opacity=eo(p)*(1-eo(k));$('cw'+i).style.transform=`translateY(${40*(1-eo(p))}px) scale(${back(p)*(1+.3*eo(k))})`;$('cw'+i).style.filter=`blur(${12*eo(k)}px)`}
- numRain(t,S.C2+1.1);
- rise('cIds',t,S.C2+1.8,S.D,30);rise('cH',t,S.C2+1.6,S.D,50);
- set('cTag',vis(t,S.C2+.2,S.D)*.95);
+ rise('b1t',t,S.B+.1,S.C);rise('b2t',t,S.B+2.0,S.C);uline('bU',t,S.B+2.8);
+ // C: native-language question, then numbers
+ rise('cEb',t,S.C,S.C2,30);const pq=prog(t,S.C+.15,.9);set('cQ',vis(t,S.C+.15,S.C2),0,60*(1-eo(pq)),.95+.05*eo(pq));
+ rise('cH',t,S.C2+.1,S.D);uline('cU',t,S.C2+2.6);
+ for(let i=0;i<3;i++){const a=S.C2+.5+i*.35,p=prog(t,a,.6),k=prog(t,S.C2+2.2,.7);
+  const e=$('cw'+i);e.style.opacity=eo(p)*(1-eo(k));e.style.transform=`translateY(${40*(1-eo(p))-30*eo(k)}px) scale(${1-.1*eo(k)})`;e.style.filter=`blur(${10*eo(k)}px)`}
+ rise('cIds',t,S.C2+2.6,S.D,30);
  // D: English chop
- rise('dEb',t,S.D,S.D3,30);rise('dH',t,S.D+.1,S.D3,40);
- const pe=prog(t,S.D+.2,.5);set('dEn',vis(t,S.D+.2,S.D3),0,60*(1-eo(pe)),.95+.05*eo(pe));
- const chop=prog(t,S.D+1.2,1.0);
- [...document.querySelectorAll('.dw')].forEach((e,i)=>{const q=prog(t,S.D+1.2+i*.12,.35);e.style.transform=`translate(${(i-3)*5*eo(q)}px,${70*eo(q)}px)`;
-  e.style.background=q>0?`rgba(227,244,247,${eo(q)})`:'none';e.style.borderRadius='12px';e.style.padding=`${8*eo(q)}px ${6*eo(q)}px`;e.style.color=q>0.5?'#1F6F8B':'#1D1D1F'});
- $('dEnN').textContent=Math.round(7*eo(chop));
- // Telugu shred
- const pt=prog(t,S.D2,.5);set('dTe',vis(t,S.D2,S.D3),0,80*(1-eo(pt)),.95+.05*eo(pt));
- [...$('dTeC').children].forEach((e,i)=>{const p=prog(t,S.D2+.6+i*.045,.25);e.style.opacity=eo(p);e.style.transform=`translate(${(1-eo(p))*((i*37)%200-100)}px,${-120*(1-eo(p))}px) rotate(${(1-eo(p))*((i*53)%90-45)}deg)`});
- $('dTeN').textContent=Math.round(41*cl((t-S.D2-.6)/(41*.045)));
- $('dTeSent').style.opacity=1-.6*eo(prog(t,S.D2+.6,1));
- // trains
- set('dTr',vis(t,S.D3,S.D4,.3,.25));
- const tp=prog(t,S.D3,S.D4-S.D3);
- $('trEn').style.transform=`translateX(${1100-1200*eio(tp)}px)`;$('trTe').style.transform=`translateX(${1100-1900*eio(tp)}px)`;
- set('dTag',vis(t,S.D3,S.D4)*.95);
- // context window
- set('dCW',vis(t,S.D4,S.E));rise('dH2',t,S.D4+.1,S.E,40);
- const fp=eio(prog(t,S.D4+.4,1.4));
- $('cwEn').style.height=(640*.14*fp)+'px';$('cwTe').style.height=(640*.84*fp)+'px';
- $('cwTeA').style.opacity=1-.3*fp;
- $('mEn').textContent=(1*eo(prog(t,S.D4+.4,1.4))).toFixed(1);$('mTe').textContent=(5.9*eo(prog(t,S.D4+.4,1.4))).toFixed(1);
- // E: design choice
- rise('eEb',t,S.E,S.E2,30);
- const ph=prog(t,S.E+.9,.4);set('eH',vis(t,S.E+.9,S.E2),0,0,1.3-.3*back(ph),-4*(1-eo(ph)));
- rise('eP',t,S.E+.2,S.E2,60,.95);
- const sh=eio(prog(t,S.E+1.6,1.0));$('eBar2').style.width=(800-800*(1-9/41)*sh)+'px';$('eN2').textContent=Math.round(41-32*sh);
- // rent
- rise('eEb2',t,S.E2,S.F,30);rise('eH2',t,S.E2+.1,S.F,40);
- const pr=prog(t,S.E2+.3,.5);set('eR',vis(t,S.E2+.3,S.F),0,-300*(1-eo(pr)),1);$('eR').style.clipPath=`inset(0 0 ${100*(1-eo(pr))}% 0)`;
- const nl=Math.floor(cl((t-S.E2-.7)/1.6)*RC.length*24);let s='';let left=nl;for(const r of RC){const k=Math.min(r.length,Math.max(0,left));s+=r.slice(0,k)+'\n';left-=24}
- $('eRl').innerHTML=s.replace('+extra','<span style="color:#FF6F61">+extra</span>');
- $('eRt').style.opacity=eo(prog(t,S.E2+2.4,.5));
- // F
- const pk=prog(t,S.F,.6);set('fRk',vis(t,S.F,S.F2),0,60*(1-eo(pk)),.95+.05*eo(pk)+.04*prog(t,S.F,3.5));
- for(let i=0;i<5;i++)for(let j=0;j<12;j++){const e=$(`ld${i}_${j}`);const v=.5+.5*Math.sin(t*6+i*1.7+j*2.3);e.style.background=v>.8?'#FFD166':'#8FDDE7';e.style.opacity=.5+.5*v}
- set('fTag',vis(t,S.F+.2,S.F2)*.95);
- rise('fEb',t,S.F,S.F2,30);const py=prog(t,S.F+.5,.4);set('fH',vis(t,S.F+.5,S.F2),0,0,1.4-.4*back(py));
- const ps=prog(t,S.F+1.6,.4);set('fS',vis(t,S.F+1.6,S.F2),0,0,back(ps));
- rise('fEb2',t,S.F2,S.G,30);
- for(let i=0;i<3;i++){const a=S.F2+.3+i*.9,p=prog(t,a,.45);set('fr'+i,vis(t,a,S.G),0,-80*(1-eo(p)),.85+.15*back(p));}
- const pa=prog(t,S.F2+4.1,1.3);$('fPath').setAttribute('stroke-dashoffset',1000*(1-eio(pa)));$('fPl').style.opacity=vis(t,S.F2+4.1,S.G);
- const path=$('fPath'),L2=path.getTotalLength(),pt2=path.getPointAtLength(L2*eio(pa)),pt3=path.getPointAtLength(Math.min(L2,L2*eio(pa)+2));
- $('fPlane').setAttribute('transform',`translate(${pt2.x},${pt2.y}) rotate(${Math.atan2(pt3.y-pt2.y,pt3.x-pt2.x)*57.3})`);
- $('fr2').style.boxShadow=t>S.F2+4.1?`0 0 0 ${6*eo(prog(t,S.F2+4.1,.3))}px #FF6F61,0 30px 70px rgba(31,111,139,.16)`:'';
- const po=prog(t,S.F2+5.0,.45);set('fOf',vis(t,S.F2+5.0,S.G),0,30*(1-eo(po)),back(po));
- // G
- rise('g1',t,S.G+.1,S.H,50);const pb=prog(t,S.G+.6,.5);set('g2',vis(t,S.G+.6,S.H),0,0,1.25-.25*back(pb));
- rise('g3',t,S.G2,S.H,50);const pp=prog(t,S.G2+.4,.5);set('g4',vis(t,S.G2+.4,S.H),0,0,1.25-.25*back(pp));$('gU').style.width=(100*eo(prog(t,S.G2+.9,.5)))+'%';
- rise('g5',t,S.G2+1.4,S.H,30);
- // H
- rise('hEb',t,S.H,S.END+1,30);rise('hH',t,S.H+.1,S.END+1,40);
- const pcc=prog(t,S.H+.5,.5);set('hC',vis(t,S.H+.5,S.END+1),0,60*(1-eo(pcc)),.94+.06*back(pcc));
- const li=Math.floor(cl((t-S.H-1.2)/3.2)*LANGS.length*.999);const lw=LANGS[Math.max(0,li)];const lp=((t-S.H-1.2)/3.2*LANGS.length)%1;
- $('hLang').textContent=t<S.H+1.2?'':lw.slice(0,Math.ceil(lw.length*Math.min(1,lp*3)));$('hCur').style.opacity=Math.floor(t*2.5)%2?1:0;
- set('hL',vis(t,S.H+1.2,S.END+1));LANGS.forEach((l,i)=>{const p=prog(t,S.H+1.2+i*.4,.35);const e=$('hl'+i);e.style.opacity=eo(p);e.style.transform=`scale(${back(p)})`;e.style.color=i===li?'#FF6F61':'#1D1D1F'});
- rise('hHd',t,S.H+1.5,S.END+1,20);
+ rise('dEb',t,S.D,S.D3,30);rise('dH',t,S.D+.1,S.D3);uline('dU',t,S.D+1.0);
+ const pe=prog(t,S.D+.4,.8);set('dEn',vis(t,S.D+.4,S.END),0,60*(1-eo(pe)),.96+.04*eo(pe));
+ [...document.querySelectorAll('.dw')].forEach((e,i)=>{const q=prog(t,S.D+1.8+i*.25,.5);e.style.transform=`translate(${(i-3)*5*eo(q)}px,${70*eo(q)}px)`;
+  e.style.background=q>0?`rgba(227,244,247,${eo(q)})`:'none';e.style.borderRadius='12px';e.style.padding=`${8*eo(q)}px ${6*eo(q)}px`;e.style.color=q>.5?'#1F6F8B':'#1D1D1F'});
+ $('dEnN').textContent=Math.round(7*cl((t-S.D-1.8)/1.6));
+ if(t>S.E-.6)$('dEn').style.opacity=1-eio(prog(t,S.E-.5,.5));
+ const pt=prog(t,S.D2,.8);set('dTe',vis(t,S.D2,S.E),0,80*(1-eo(pt)),.96+.04*eo(pt));
+ [...$('dTeC').children].forEach((e,i)=>{const p=prog(t,S.D2+.9+i*.06,.4);e.style.opacity=eo(p);e.style.transform=`translate(${(1-eo(p))*((i*37)%200-100)}px,${-100*(1-eo(p))}px) rotate(${(1-eo(p))*((i*53)%90-45)}deg)`});
+ $('dTeN').textContent=Math.round(41*cl((t-S.D2-.9)/(41*.06)));
+ $('dTeSent').style.opacity=1-.6*eo(prog(t,S.D2+.9,1.5));
+ rise('dH2',t,S.D3+.1,S.E);
+ // E: 41 -> 9
+ rise('eEb',t,S.E,S.F,30);const pp=prog(t,S.E+.2,.9);set('eP',vis(t,S.E+.2,S.F),0,60*(1-eo(pp)),.96+.04*eo(pp));
+ $('eBar1').style.width=(800*eio(prog(t,S.E+1.0,1.0)))+'px';
+ const g=eio(prog(t,S.E+1.6,1.0)),sh=eio(prog(t,S.E+4.0,1.6));
+ $('eBar2').style.width=(800*g*(1-(1-9/41)*sh))+'px';$('eN2').textContent=Math.round(41-32*sh);
+ const pn=prog(t,S.E+5.6,.5);$('eN2').style.transform=`scale(${1+.35*Math.sin(Math.PI*pn)})`;
+ rise('eH',t,S.E+5.4,S.F);uline('eU',t,S.E+6.2);
+ // F: wrong question
+ rise('fEb',t,S.F,S.G,30);rise('fQ',t,S.F+.2,S.G);
+ $('fXp').setAttribute('stroke-dashoffset',1-eio(prog(t,S.F+3.2,.6)));
+ pop('fW',t,S.F+3.4,S.G);rise('fL',t,S.F+4.4,S.G,30);
+ // G: the real question
+ rise('gEb',t,S.G,S.H,30);rise('g1',t,S.G+.2,S.G2);uline('gU',t,S.G+1.8);
+ rise('g2',t,S.G+2.0,S.G2,30);
+ if(t>=S.G2-.6){set('g1',vis(t,S.G+.2,S.H)*1,0,0,1)}
+ // keep the question, move it up, then land the answer
+ const up=eio(prog(t,S.G2-.2,.8));
+ $('g1').style.transform=`translate(0px,${-120*up}px) scale(${1-.25*up})`;$('gEb').style.transform=`translate(0px,${-120*up}px)`;
+ $('g2').style.transform=`translate(0px,${-170*up}px)`;$('g2').style.opacity=t<S.G2?vis(t,S.G+2.0,S.H):vis(t,S.G+2.0,S.H);
+ pop('g3',t,S.G2+1.0,S.H);rise('g4',t,S.G2+2.2,S.H,30);
+ // H: end card
+ const pm=prog(t,S.H+.2,1.0);set('hM',vis(t,S.H+.2,S.END+1),0,0,.6+.4*back(pm),-10*(1-eo(pm)));
+ rise('hW',t,S.H+.8,S.END+1,40);
+ const pf=prog(t,S.H+1.6,.8);set('hF',vis(t,S.H+1.6,S.END+1),0,30*(1-eo(pf)));
+ const press=prog(t,S.H+3.0,.5);$('hBtn').style.transform=`scale(${1-.06*Math.sin(Math.PI*press)})`;
+ $('hBtn').style.background=press>.5?'#FF6F61':'#1F6F8B';$('hBtn').textContent=press>.5?'Following ✓':'Follow for more like this';
 }
 window.setT=setT;window.S=S;
 </script></body></html>
