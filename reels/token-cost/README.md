@@ -2,7 +2,7 @@
 
 A 58-second vertical (9:16) reel in the sortNow Learn style. It ends on the sortNow Learn mark and "Follow for more like this".
 
-**Draft v2:** coded animation only, slower pacing (one idea per screen, captions three words at a time). No Higgsfield shots and no voice yet.
+**Draft v3:** coded animation with slower pacing (one idea per screen, captions three words at a time). Each scene breaks into small pieces as it leaves, and the language pills dissolve into falling numbers. Every motion has a synced sound effect: whooshes, pops, ticks, shatters and stamps. There are no Higgsfield shots and no voice yet.
 
 ## Script v4
 | Time | Line |
@@ -29,8 +29,10 @@ The "6×" in the reel is 41 ÷ 7 on the **GPT-4 tokenizer**, and the reel says s
 
 ## Build
 ```
-python3 music.py                       # music.wav (draft pulse, dips at the punchline)
-node render.cjs <framesdir> 30 0 58    # frames from reel.html
-ffmpeg -framerate 30 -i <framesdir>/f%05d.jpg -i music.wav -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -shortest draft.mp4
+python3 music.py                       # music.wav (draft pulse, dips under "Wrong question")
+node render.cjs --cues                 # cues.json: every sound's time, from fx.js
+python3 sfx.py cues.json 58            # sfx.wav: all effects synthesized from the cues
+node render.cjs <framesdir> 30 0 58    # frames from reel.html (+ fx.js transitions)
+ffmpeg -framerate 30 -i <framesdir>/f%05d.jpg -i music.wav -i sfx.wav -filter_complex "[1:a]volume=0.55[m];[m][2:a]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]" -map 0:v -map "[a]" -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -shortest draft.mp4
 ```
 `node render.cjs --stills <dir> 2.8 16 …` renders single preview frames.

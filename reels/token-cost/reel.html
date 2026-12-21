@@ -111,6 +111,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBFBFD
 <div class="a h" id="hW" style="top:870px;font-size:110px">sortNow Learn<span class="c">.</span></div>
 <div class="a" id="hF" style="left:0;top:1060px;width:1080px;text-align:center"><span class="pill" id="hBtn" style="display:inline-block;background:#1F6F8B;color:#fff;font-family:Outfit;font-weight:500;font-size:46px;padding:26px 64px">Follow for more like this</span></div>
 
+<canvas id="fx" width="1080" height="1920" style="position:absolute;left:0;top:0;pointer-events:none"></canvas>
 <div id="cap"></div>
 </div>
 <script>
@@ -214,4 +215,4 @@ function setT(t){
  $('hBtn').style.background=press>.5?'#FF6F61':'#1F6F8B';$('hBtn').textContent=press>.5?'Following ✓':'Follow for more like this';
 }
 window.setT=setT;window.S=S;
-</script></body></html>
+</script><script src="fx.js"></script></body></html>
