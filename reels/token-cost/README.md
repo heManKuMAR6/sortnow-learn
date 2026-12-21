@@ -2,7 +2,7 @@
 
 A 58-second vertical (9:16) reel in the sortNow Learn style. It ends on the sortNow Learn mark and "Follow for more like this".
 
-**Draft v3:** coded animation with slower pacing (one idea per screen, captions three words at a time). Each scene breaks into small pieces as it leaves, and the language pills dissolve into falling numbers. Every motion has a synced sound effect: whooshes, pops, ticks, shatters and stamps. There are no Higgsfield shots and no voice yet.
+**Final (no voice yet):** `final/language-tokens-final.mp4` has captions and `final/language-tokens-final-no-captions.mp4` does not; `final/cover.jpg` is the cover frame. Both are coded animation with shatter transitions, number rain, synced sound effects and music at -14 LUFS. The video files are not in git. To render the clean version, run `NOCAP=1 node render.cjs …`.
 
 ## Script v4
 | Time | Line |

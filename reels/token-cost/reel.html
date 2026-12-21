@@ -25,7 +25,6 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBFBFD
 #draft{position:absolute;left:40px;top:40px;font-family:Outfit;font-weight:500;font-size:22px;letter-spacing:.2em;color:#76767A;opacity:.8}
 </style></head><body><div id="st">
 <div id="bg"><div class="blob" id="b1" style="width:700px;height:700px;background:#8FDDE7"></div><div class="blob" id="b2" style="width:600px;height:600px;background:#FF6F61;opacity:.2"></div><div class="blob" id="b3" style="width:640px;height:640px;background:#FFD166;opacity:.32"></div></div>
-<div id="draft">DRAFT v2</div>
 
 <!-- A 0–4: hook -->
 <div class="a eb" id="aEb" style="top:250px">Same sentence</div>
@@ -214,5 +213,6 @@ function setT(t){
  const press=prog(t,S.H+3.0,.5);$('hBtn').style.transform=`scale(${1-.06*Math.sin(Math.PI*press)})`;
  $('hBtn').style.background=press>.5?'#FF6F61':'#1F6F8B';$('hBtn').textContent=press>.5?'Following ✓':'Follow for more like this';
 }
+if(location.search.includes('nocap'))$('cap').style.display='none';
 window.setT=setT;window.S=S;
 </script><script src="fx.js"></script></body></html>
