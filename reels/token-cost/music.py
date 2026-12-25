@@ -1,7 +1,7 @@
-# Draft music bed for the 58 s reel: low cinematic pulse (Am9, Fmaj7, Cmaj7, G6) at 90 bpm,
+# Music bed for the 57.4 s reel: low cinematic pulse (Am9, Fmaj7, Cmaj7, G6) at 90 bpm,
 # dipping to near-silence for the 'Wrong question' (38.8-40 s) and resolving under the CTA. Needs numpy.
 import wave, numpy as np
-SR, T = 48000, 58.0
+SR, T = 48000, 57.4
 n = int(SR*T); out = np.zeros((n, 2))
 hz = lambda m: 440*2**((m-69)/12)
 chords = [[45,52,60,64,71],[41,48,57,60,64],[48,55,59,64,67],[43,50,59,64,69]]
@@ -23,6 +23,10 @@ for dl, g in [(.23,.3),(.37,.2)]:
     d = int(dl*SR); out[d:,0] += out[:-d,1]*g; out[d:,1] += out[:-d,0]*g
 tt = np.arange(n)/SR
 gain = 1-.85*np.clip((tt-38.6)/.3,0,1)*np.clip((40.4-tt)/.5,0,1)   # dip under 'Wrong question'
+import json, os
+if os.path.exists('mutes.json'):            # same silent beats as the sound effects (before "Build that")
+    for t0, d in json.load(open('mutes.json')):
+        gain *= 1 - np.clip((tt-t0+.03)/.03,0,1)*np.clip((t0+d+.03-tt)/.03,0,1)
 out *= gain[:, None]
 f = int(2.5*SR); out[-f:] *= np.linspace(1,0,f)[:,None]; out[:int(.6*SR)] *= np.linspace(0,1,int(.6*SR))[:,None]
 out /= np.abs(out).max()*1.12

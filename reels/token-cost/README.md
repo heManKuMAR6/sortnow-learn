@@ -2,7 +2,7 @@
 
 A 58-second vertical (9:16) reel in the sortNow Learn style. It ends on the sortNow Learn mark and "Follow for more like this".
 
-**Final (no voice yet):** `final/language-tokens-final.mp4` has captions and `final/language-tokens-final-no-captions.mp4` does not; `final/cover.jpg` is the cover frame. Both are coded animation with shatter transitions, number rain, synced sound effects and music at -14 LUFS. The video files are not in git. To render the clean version, run `NOCAP=1 node render.cjs …`.
+**v4 (current):** `final/language-tokens-v4.mp4`, 57.4 s, plus `final/cover-v4.jpg`. The post caption, pinned comment and changelog are in `final/POST.md`. All timings come from `timing.js` (estimated voice pace); replace those times with the real voiceover's and re-render. Build with `./compose.sh <frames> out.mp4 [voice.wav]`; passing a voice track ducks the music under it.
 
 ## Script v4
 | Time | Line |

@@ -1,6 +1,6 @@
 # Synthesizes every sound effect from cues.json (written by `node render.cjs --cues`)
 # and mixes them into sfx.wav. All sounds are generated here, so there are no licensing questions.
-# Usage: python3 sfx.py [cues.json] [seconds=58]. Needs numpy.
+# Usage: python3 sfx.py [cues.json] [seconds=57.4]. Needs numpy.
 import json, sys, wave
 import numpy as np
 
@@ -71,6 +71,11 @@ def stamp():
     boom = np.sin(ph) * env(len(t), .003, .28)
     hit = band(rng.standard_normal(len(t)), 300, 4000) * env(len(t), 0, .02)
     return norm(boom + .5 * norm(hit), .95)
+
+
+def thud():
+    t = tt(.5); ph = 2 * np.pi * np.cumsum(70 + 60 * np.exp(-t / .04)) / SR
+    return norm(np.sin(ph) * env(len(t), .004, .12) + .2 * band(rng.standard_normal(len(t)), 100, 900) * env(len(t), 0, .015), .8)
 
 
 def chop():
@@ -149,11 +154,13 @@ def ding():
 
 
 SOUNDS = dict(whoosh=whoosh, air=air, swipe=swipe, pop=pop, tick=tick, stamp=stamp, chop=chop, shatter=shatter,
-              dissolve=dissolve, digits=digits, rise=rise, fall=fall, scratch=scratch, chime=chime, click=click, ding=ding)
+              dissolve=dissolve, digits=digits, rise=rise, fall=fall, scratch=scratch, chime=chime, click=click, ding=ding, thud=thud)
 
 cues = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'cues.json'))
 T = float(sys.argv[2]) if len(sys.argv) > 2 else 58.0
 out = np.zeros((int(T * SR) + SR * 2, 2))
+mutes = [(t, gain) for t, name, gain, pan in cues if name == 'mute']
+cues = [c for c in cues if c[1] != 'mute']
 for t, name, gain, pan in cues:
     x = SOUNDS[name]() * gain; k = int(t * SR); e = min(len(out), k + len(x))
     l, r = np.sqrt((1 - pan) / 2), np.sqrt((1 + pan) / 2)
@@ -164,6 +171,10 @@ for c in range(2):
     wet = np.fft.irfft(np.fft.rfft(out[:, c], len(out) + len(ir)) * np.fft.rfft(ir, len(out) + len(ir)))[:len(out)]
     out[:, c] += .18 * wet
 out = out[:int(T * SR)]
+for t0, d in mutes:                         # silent beats (e.g. right before "Build that")
+    k0, k1, f = int(t0 * SR), int((t0 + d) * SR), int(.03 * SR)
+    out[k0:k1] *= 0; out[k0 - f:k0] *= np.linspace(1, 0, f)[:, None]; out[k1:k1 + f] *= np.linspace(0, 1, f)[:, None]
+json.dump([[t, d] for t, d in mutes], open('mutes.json', 'w'))
 out /= max(1, np.abs(out).max() / .95)
 w = wave.open('sfx.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((out * 32767).astype(np.int16).tobytes()); w.close()
