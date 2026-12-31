@@ -17,12 +17,6 @@ Your Higgsfield balance is **0 credits** (free plan), so credits are needed befo
 
 ## Prompts
 
-**1a. Street still (9:16)**
-> Photorealistic cinematic vertical photo of a busy Hyderabad street in the Ameerpet area at golden hour. A low warm sun flares between mid-rise buildings, haze and dust catch the light. Crowds of young students with backpacks walk on the pavement; green-and-yellow auto-rickshaws and scooters move through the frame; tangled overhead wires; steam rising from a street-food cart. Shallow depth of field, a passer-by in soft foreground bokeh, 35mm anamorphic look, natural film grain, teal shadows and warm amber highlights. The upper-middle of the frame is soft, out-of-focus buildings and sky (space for overlay text). No readable text anywhere, no signboards with letters, no logos, no brand names; shop fronts plain or blurred.
-
-**1b. Street motion (7 s, from the still)**
-> Slow, steady cinematic push-in along the street at golden hour. Pedestrians walk naturally, two auto-rickshaws pass left to right, dust and light rays shimmer, steam drifts from the food cart. One continuous shot, no cuts, no camera shake, no text appearing.
-
 **2a. Biryani still (16:9)**
 > Photorealistic close-up of Hyderabadi dum biryani in a copper handi with the lid just lifted, thick steam rising. Saffron-tinted and white long-grain rice, fried onions, mint leaves, a piece of chicken. Dark wooden table, warm golden-hour side light from a window, shallow depth of field, 85mm food photography, rich warm tones. No text, no logos, no hands.
 
@@ -36,6 +30,6 @@ Your Higgsfield balance is **0 credits** (free plan), so credits are needed befo
 > Photorealistic open laptop on a crowded wooden desk in a busy computer-coaching classroom in Hyderabad. Rows of students softly blurred behind it; notebooks and a steel water bottle beside it. The screen shows soft abstract blue shapes with no readable characters. Warm evening tube-light mixed with window light, shallow depth of field, 35mm. No logo on the laptop, no readable text anywhere.
 
 ## How they go in
-- Street and biryani videos are split into frames and placed exactly where the stand-ins are now, with the same timings.
+- The biryani video is split into frames and placed exactly where the stand-ins are now, with the same timings.
 - The three round map cut-outs are cropped from stills 2a, 3 and 4.
 - I check every frame for garbled text or AI artifacts (hands, faces, warped autos) before using it; any bad shot gets regenerated or cut.

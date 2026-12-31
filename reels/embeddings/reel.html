@@ -50,7 +50,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBFBFD
 
 <!-- 2. City map → meaning map -->
 <div class="a card" id="city" style="left:90px;top:330px;width:900px;height:900px;background:#F3EFE6"><svg id="citySvg" width="900" height="900" viewBox="0 0 900 900"></svg></div>
-<div class="a" id="pin" style="left:540px;top:780px"><svg width="90" height="120" viewBox="0 0 90 120" style="position:absolute;left:-45px;top:-112px"><path d="M45 115C45 115 8 66 8 42a37 37 0 0 1 74 0c0 24-37 73-37 73z" fill="#FF6F61" stroke="#fff" stroke-width="6"/><circle cx="45" cy="42" r="14" fill="#fff"/></svg><div style="position:absolute;left:50px;top:-100px;background:#fff;border-radius:20px;padding:8px 18px;font-weight:600;font-size:32px;color:#1D1D1F;box-shadow:0 8px 20px rgba(0,0,0,.15)">Ameerpet</div></div>
+<div class="a" id="pin" style="left:540px;top:780px"><svg width="90" height="120" viewBox="0 0 90 120" style="position:absolute;left:-45px;top:-112px"><path d="M45 115C45 115 8 66 8 42a37 37 0 0 1 74 0c0 24-37 73-37 73z" fill="#FF6F61" stroke="#fff" stroke-width="6"/><circle cx="45" cy="42" r="14" fill="#fff"/></svg><div style="position:absolute;left:0;top:-178px;transform:translateX(-50%);background:#FF6F61;color:#fff;border-radius:20px;padding:8px 20px;font-weight:600;font-size:32px;box-shadow:0 8px 20px rgba(0,0,0,.15);white-space:nowrap">Ameerpet</div></div>
 <div class="a" id="xx" style="left:140px;top:380px;width:800px;height:800px"><svg width="800" height="800"><path d="M120 120L680 680M680 120L120 680" stroke="#FF6F61" stroke-width="56" stroke-linecap="round"/></svg></div>
 <div class="a" id="grid" style="left:0;top:0;width:1080px;height:1920px"><svg id="gridSvg" width="1080" height="1920"></svg></div>
 <div class="a eb" id="mmEb" style="top:300px">The meaning map</div>
@@ -133,12 +133,41 @@ window.T=T; window.END=END;
 
 // ---- illustrations (stand-ins for the real shots) ----
 const svgNS='http://www.w3.org/2000/svg', mk=(p,tag,a)=>{const el=document.createElementNS(svgNS,tag);for(const k in a)el.setAttribute(k,a[k]);p.appendChild(el);return el};
-(function city(){const g=$('citySvg');mk(g,'rect',{width:900,height:900,fill:'#F3EFE6'});
- mk(g,'path',{d:'M560 120 C700 90 820 180 790 300 C760 410 610 400 560 320 C520 250 470 150 560 120Z',fill:'#BFE7EE'});
- [[80,560,200,140],[620,620,180,160],[260,120,150,110]].forEach(([x,y,w,h])=>mk(g,'rect',{x,y,width:w,height:h,rx:30,fill:'#CFE8C8'}));
- const road=(d,w)=>{mk(g,'path',{d,stroke:'#D9D2C3','stroke-width':w+8,fill:'none','stroke-linecap':'round'});mk(g,'path',{d,stroke:'#fff','stroke-width':w,fill:'none','stroke-linecap':'round'})};
- for(let i=0;i<7;i++){road(`M${-20} ${80+i*130} L920 ${60+i*130+((i%2)?30:-10)}`,i==3?34:18);road(`M${70+i*130} -20 L${40+i*135} 920`,i==3?34:18)}
- road('M-20 860 L900 40',40);
+(function city(){const g=$('citySvg');const d=mk(g,'defs',{});
+ const bg=mk(d,'radialGradient',{id:'cbg',cx:'.5',cy:'.55',r:'.75'});mk(bg,'stop',{offset:0,'stop-color':'#FBF7EE'});mk(bg,'stop',{offset:1,'stop-color':'#EDE6D6'});
+ const wt=mk(d,'linearGradient',{id:'wat',x1:0,y1:0,x2:1,y2:1});mk(wt,'stop',{offset:0,'stop-color':'#A9E2EC'});mk(wt,'stop',{offset:1,'stop-color':'#7CCFDD'});
+ const sh=mk(d,'filter',{id:'psh',x:'-50%',y:'-50%',width:'200%',height:'200%'});mk(sh,'feDropShadow',{dx:0,dy:3,stdDeviation:3,'flood-color':'#1D1D1F','flood-opacity':.25});
+ mk(g,'rect',{width:900,height:900,fill:'url(#cbg)'});
+ // faint street texture inside the city
+ for(let k=0;k<170;k++){const x=120+rnd(k)*680,y=150+rnd(k+500)*640,a=rnd(k+900)*Math.PI,L=18+rnd(k+77)*40;
+  const dx=Math.cos(a)*L,dy=Math.sin(a)*L,r=Math.hypot((x-520)/400,(y-540)/360);if(r>1)continue;
+  mk(g,'line',{x1:x,y1:y,x2:x+dx,y2:y+dy,stroke:'#E4DBC8','stroke-width':2,'stroke-linecap':'round'})}
+ // parks and hills
+ [[395,505,46,30],[300,430,30,22],[610,560,28,20],[690,380,34,24],[220,470,26,18]].forEach(([x,y,rx,ry])=>mk(g,'ellipse',{cx:x,cy:y,rx,ry,fill:'#CDE7C4'}));
+ // water: Hussain Sagar, Osman Sagar, Himayat Sagar, Musi river
+ mk(g,'path',{d:'M90 612 C200 590 300 640 400 622 C480 608 520 650 600 640 C680 630 740 600 820 622 C860 632 890 628 910 630',stroke:'#8FD5E1','stroke-width':14,fill:'none','stroke-linecap':'round'});
+ mk(g,'path',{d:'M515 470 C540 440 600 448 612 482 C622 515 590 548 556 540 C522 532 498 500 515 470Z',fill:'url(#wat)',stroke:'#fff','stroke-width':3});
+ mk(g,'path',{d:'M128 610 C150 578 214 584 222 616 C230 650 184 672 150 660 C122 650 114 630 128 610Z',fill:'url(#wat)',stroke:'#fff','stroke-width':3});
+ mk(g,'path',{d:'M200 735 C230 708 290 716 296 750 C302 786 252 800 224 790 C196 780 186 756 200 735Z',fill:'url(#wat)',stroke:'#fff','stroke-width':3});
+ // highways (radials) and rings
+ const road=(dd,w,col,id)=>{mk(g,'path',{d:dd,stroke:'#D2C6AE','stroke-width':w+6,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});return mk(g,'path',{d:dd,stroke:col||'#fff','stroke-width':w,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',id:id||''})};
+ [['M560 520 L600 300 L640 -20'],['M560 520 L760 470 L940 430'],['M560 520 L720 690 L880 900'],['M560 520 L520 760 L500 940'],['M560 520 L360 560 L-20 600'],['M560 520 L360 360 L120 120'],['M560 520 L820 290 L960 180']].forEach(([dd])=>road(dd,11));
+ road('M560 330 C680 340 760 430 750 540 C740 650 640 720 540 715 C430 710 350 640 350 530 C350 420 440 325 560 330Z',12);
+ const orr=road('M520 170 C720 168 900 330 905 540 C910 760 720 905 520 905 C310 905 120 770 118 540 C116 330 300 172 520 170Z',16,'#FFB547','orrPath');
+ orr.setAttribute('pathLength',1000);orr.setAttribute('stroke-dasharray','1000');
+ mk(g,'text',{x:820,y:250,'font-family':'Outfit','font-weight':600,'font-size':20,fill:'#C98A1E','letter-spacing':'2'}).textContent='ORR';
+ // airport marker
+ const ap=mk(g,'g',{transform:'translate(500,860)'});mk(ap,'circle',{r:16,fill:'#1F6F8B'});mk(ap,'path',{d:'M-8 2 L8 -2 M0 -9 L0 9 M-4 7 L4 7',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'});
+ // area pins (Ameerpet is the big coral pin on top of this card)
+ const P=[['Secunderabad',690,385],['Begumpet',560,415],['Kukatpally',215,300],['HITEC City',280,500],['Gachibowli',235,580],['Banjara Hills',440,575],['Charminar',600,690],['Uppal',780,500],['LB Nagar',740,720],['Hussain Sagar',575,500,1],['Musi',820,605,1],['Airport',500,830,2]];
+ const pg=mk(g,'g',{id:'areaPins'});
+ P.forEach(([n,x,y,kind],k)=>{const gg=mk(pg,'g',{id:'ap'+k,transform:`translate(${x},${y})`});
+  if(!kind){mk(gg,'circle',{r:9,fill:'#1F6F8B',stroke:'#fff','stroke-width':3,filter:'url(#psh)'})}
+  const tx=mk(gg,'text',{x:kind?0:14,y:kind==2?-24:kind?4:6,'text-anchor':kind?'middle':'start','font-family':'Outfit','font-weight':kind?500:600,'font-size':kind?19:23,fill:kind==1?'#2A8CAE':'#1D1D1F','font-style':kind==1?'italic':'normal',stroke:'#FBF7EE','stroke-width':5,'paint-order':'stroke'});tx.textContent=n});
+ mk(g,'text',{x:450,y:62,'text-anchor':'middle','font-family':'Outfit','font-weight':600,'font-size':30,'letter-spacing':'10',fill:'#1F6F8B',opacity:.75}).textContent='HYDERABAD';
+ // compass
+ const cp=mk(g,'g',{transform:'translate(830,90)'});mk(cp,'circle',{r:26,fill:'#fff',stroke:'#D2C6AE','stroke-width':2});mk(cp,'path',{d:'M0 -18 L7 4 L0 0 L-7 4Z',fill:'#FF6F61'});
+ mk(cp,'text',{x:0,y:20,'text-anchor':'middle','font-family':'Outfit','font-weight':600,'font-size':13,fill:'#6E6E73'}).textContent='N';
 })();
 (function grid(){const g=$('gridSvg');for(let y=360;y<1230;y+=60)for(let x=90;x<1000;x+=60)mk(g,'circle',{cx:x,cy:y,r:2.6,fill:'#1F6F8B',opacity:.22});
  mk(g,'line',{x1:90,y1:810,x2:990,y2:810,stroke:'#1F6F8B','stroke-opacity':.12,'stroke-width':2});mk(g,'line',{x1:540,y1:360,x2:540,y2:1230,stroke:'#1F6F8B','stroke-opacity':.12,'stroke-width':2})})();
@@ -223,6 +252,8 @@ function base(t){
  // 2. city map, the X, then the meaning map
  const cityV=win(t,T.CITY,T.THIS,.3,.5);set('city',cityV,{sc:.85+.15*back(io(t,T.CITY,.45))+.08*io(t,T.THIS,.6),blur:8*io(t,T.THIS,.5)});
  set('pin',win(t,T.CITY+.05,T.THIS,.3,.3),{y:-60*(1-back(io(t,T.CITY+.05,.4)))});
+ $('orrPath').setAttribute('stroke-dashoffset',1000*(1-eio(io(t,T.CITY,.8))));
+ for(let k=0;k<12;k++){const pk=io(t,T.CITY+.15+k*.04,.25);const el=$('ap'+k);el.style.opacity=pk;}
  const xk=io(t,T.X,.22);set('xx',xk*(1-io(t,T.THIS-.15,.25)),{sc:1.5-.5*back(xk),r:(1-xk)*-10});
  const gridV=win(t,T.THIS,T.AMMA,.5,.4);set('grid',gridV);
  set('mmEb',win(t,T.THIS+.2,T.BIR+.2,.4,.3));
