@@ -22,7 +22,7 @@ for i in range(int(T / L) + 1):
 for dl, g in [(.27, .3), (.41, .2)]:
     d = int(dl * SR); out[d:, 0] += out[:-d, 1] * g; out[d:, 1] += out[:-d, 0] * g
 tt = np.arange(n) / SR; gain = np.ones(n)
-a, b = W[79][1], W[80][0]                                  # swell in the silence after "meaning."
+a, b = W[79][1] + .2, W[80][0]                                  # swell in the silence after "meaning."
 gain *= 1 + 1.2 * np.clip((tt - a) / .3, 0, 1) * np.clip((b + .2 - tt) / .4, 0, 1)
 if os.path.exists('mutes.json'):
     for t0, d in json.load(open('mutes.json')):

@@ -27,7 +27,7 @@ function shatter(t) {
   SH.forEach((ev, ei) => {
     const dt = t - ev.t; if (dt < 0 || dt > LIFE) return;
     measure(ev).forEach((b, bi) => {
-      const n = Math.min(220, Math.round(b.w * b.h / 2600)), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+      const n = Math.min(90, Math.round(b.w * b.h / 6000)), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
       for (let k = 0; k < n; k++) {
         const sd = ei * 1000 + bi * 300 + k, r = i => rnd(sd * 7 + i);
         const x0 = b.x + r(1) * b.w, y0 = b.y + r(2) * b.h, d = dt - (x0 - b.x) / b.w * .2; if (d < 0) continue;
@@ -52,8 +52,8 @@ const VALS = window.EMB.vec.biryani.concat(window.EMB.vec['అమ్మ']).slice
 function numFly(t) {
   const a = T.MAPDOT - .05, d = t - a, L = Math.max(.7, e(15) - .1 - a); if (d < 0 || d > L + .1) return;
   g.font = '600 40px Inter';
-  VALS.forEach((v, i) => {
-    const top = i < 20, x0 = (top ? 150 : 370) + rnd(i) * 480, y0 = (top ? 610 : 850) + rnd(i + 50) * 60;
+  VALS.slice(0, 18).forEach((v, i) => {
+    const top = i < 9, x0 = (top ? 150 : 370) + rnd(i) * 480, y0 = (top ? 610 : 850) + rnd(i + 50) * 60;
     const k = Math.min(1, Math.max(0, (d - rnd(i + 9) * .25) / (L - .25))), q = k * k * (3 - 2 * k);
     const sw = Math.sin(q * Math.PI) * (rnd(i + 3) - .5) * 260;
     const x = x0 + (540 - x0) * q + sw, y = y0 + (780 - y0) * q - Math.sin(q * Math.PI) * 120;
