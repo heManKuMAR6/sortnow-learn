@@ -1,0 +1,292 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;src:url(../token-cost/fonts/Outfit.ttf)}@font-face{font-family:Inter;src:url(../token-cost/fonts/Inter.ttf)}
+@font-face{font-family:Deva;src:url(../token-cost/fonts/NotoDeva.ttf)}@font-face{font-family:Telu;src:url(../token-cost/fonts/NotoTelugu.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBFBFD}
+/* Safe zone: important content in x 60–960, y 190–1250 (captions go in 1300–1440 later); nothing in the bottom 20% */
+#st{position:absolute;inset:0;font-family:Outfit,Telu,Deva;color:#1D1D1F;overflow:hidden}
+.a{position:absolute;opacity:0;will-change:transform,opacity}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.eb{left:60px;width:900px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#FF6F61;font-size:30px;text-align:center}
+.h{left:60px;width:900px;font-weight:500;color:#1F6F8B;letter-spacing:-.01em;line-height:1.08;text-align:center}
+.c{color:#FF6F61}
+.card{background:#fff;border-radius:44px;box-shadow:0 30px 70px rgba(31,111,139,.18);overflow:hidden}
+.real{position:absolute;right:22px;top:22px;font:600 22px Outfit;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(29,29,31,.55);border:2px dashed rgba(255,255,255,.8);border-radius:30px;padding:8px 18px}
+.bub{position:absolute;left:0;max-width:760px;background:#fff;border-radius:44px 44px 44px 12px;padding:30px 46px;font-size:74px;color:#1D1D1F;box-shadow:0 24px 60px rgba(0,0,0,.25);white-space:nowrap}
+.bub.en{border-radius:44px 44px 12px 44px;background:#E3F7FA}
+.dot{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:5px solid #fff;box-shadow:0 8px 20px rgba(31,111,139,.3)}
+.lab{position:absolute;font-weight:500;font-size:34px;color:#1D1D1F;white-space:nowrap;transform:translate(-50%,-50%)}
+.pillv{position:absolute;transform:translate(-50%,-50%);background:#1D1D1F;color:#fff;font-weight:600;font-size:36px;border-radius:30px;padding:8px 22px;white-space:nowrap}
+.thumb{position:absolute;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.2)}
+.foot{left:60px;width:900px;text-align:center;font:500 22px Inter;color:#6E6E73;letter-spacing:.01em}
+#tag{position:absolute;left:60px;top:196px;font-weight:600;font-size:24px;letter-spacing:.12em;color:#1F6F8B;z-index:8}
+#tag b{color:#fff;background:#1F6F8B;border-radius:8px;padding:3px 10px;font-weight:600;margin-right:10px}
+#tag span{color:#6E6E73;letter-spacing:.04em;margin-left:8px}
+.row{display:flex;align-items:center;gap:18px;height:56px;font-size:32px;font-weight:500}
+.row .k{width:300px;text-align:right;color:#1D1D1F}.row .bar{height:22px;border-radius:11px;background:#E8EEF1;width:440px;position:relative;overflow:hidden}
+.row .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:11px;width:0}.row .v{width:80px;font-weight:600}
+.strip{position:absolute;left:124px;width:832px;height:200px}
+.strip i{position:absolute;bottom:100px;width:10px;border-radius:3px}
+.hl{position:absolute;left:-14px;right:-14px;top:10%;bottom:4%;background:#FFD166;border-radius:16px;z-index:-1;transform-origin:left;transform:scaleX(0)}
+#dim{position:absolute;inset:0;background:#FBFBFD;opacity:0;z-index:6}
+#fx{position:absolute;inset:0;z-index:7;pointer-events:none}
+</style></head><body><div id="st">
+<div id="bg" style="position:absolute;inset:0"><div class="blob" id="b1" style="width:700px;height:700px;background:#8FDDE7"></div><div class="blob" id="b2" style="width:600px;height:600px;background:#FF6F61;opacity:.2"></div><div class="blob" id="b3" style="width:640px;height:640px;background:#FFD166;opacity:.32"></div></div>
+
+<!-- 1. Street (stand-in for the real Ameerpet shot) -->
+<div class="a" id="street" style="left:0;top:0;width:1080px;height:1920px"><svg id="streetSvg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div class="real" style="top:300px;right:120px">real shot · Ameerpet street, dusk</div></div>
+<div class="a" id="bTe" style="left:110px;top:560px"><div class="bub" style="position:relative"><span id="bTeT">భోజనం చేశావా?</span></div></div>
+<div class="a" id="bEn" style="left:330px;top:800px"><div class="bub en" style="position:relative"><span id="bEnT">Did you eat?</span></div></div>
+
+<!-- 2. City map → meaning map -->
+<div class="a card" id="city" style="left:90px;top:330px;width:900px;height:900px;background:#F3EFE6"><svg id="citySvg" width="900" height="900" viewBox="0 0 900 900"></svg></div>
+<div class="a" id="pin" style="left:540px;top:780px"><svg width="90" height="120" viewBox="0 0 90 120" style="position:absolute;left:-45px;top:-112px"><path d="M45 115C45 115 8 66 8 42a37 37 0 0 1 74 0c0 24-37 73-37 73z" fill="#FF6F61" stroke="#fff" stroke-width="6"/><circle cx="45" cy="42" r="14" fill="#fff"/></svg><div style="position:absolute;left:50px;top:-100px;background:#fff;border-radius:20px;padding:8px 18px;font-weight:600;font-size:32px;color:#1D1D1F;box-shadow:0 8px 20px rgba(0,0,0,.15)">Ameerpet</div></div>
+<div class="a" id="xx" style="left:140px;top:380px;width:800px;height:800px"><svg width="800" height="800"><path d="M120 120L680 680M680 120L120 680" stroke="#FF6F61" stroke-width="56" stroke-linecap="round"/></svg></div>
+<div class="a" id="grid" style="left:0;top:0;width:1080px;height:1920px"><svg id="gridSvg" width="1080" height="1920"></svg></div>
+<div class="a eb" id="mmEb" style="top:300px">The meaning map</div>
+<div class="a" id="soloDot" style="left:540px;top:780px"><div style="position:absolute;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(#FF6F61aa,#FF6F6100 65%)"></div><div class="dot" style="background:#FF6F61;width:48px;height:48px;margin:-24px"></div></div>
+<div class="a foot" id="foot" style="top:1205px">simplified to 2D · real distances from <b>paraphrase-multilingual-mpnet-base-v2</b> · 768 numbers per word</div>
+
+<!-- 3. A word becomes numbers -->
+<div class="a card" id="birCard" style="left:140px;top:300px;width:800px;height:440px"><svg id="birSvg" width="800" height="440" viewBox="0 0 800 440"></svg><div class="real">real shot · biryani handi</div></div>
+<div class="a" id="birChip" style="left:540px;top:800px"><div style="transform:translate(-50%,-50%);background:#fff;border-radius:26px;padding:14px 40px;font-size:62px;font-weight:500;color:#1F6F8B;box-shadow:0 16px 40px rgba(31,111,139,.2)">biryani</div></div>
+<div class="a foot" id="birNote" style="top:880px;font:500 30px Outfit;color:#6E6E73">(every token, remember Part 1?)</div>
+<div class="a" id="nums" style="left:120px;top:940px;width:840px;height:300px;transform-origin:420px 0"></div>
+
+<!-- 4. Now listen -->
+<div id="dim"></div>
+<div class="a h" id="listen" style="top:760px;font-size:120px;z-index:7">Now listen<span class="c">.</span></div>
+
+<!-- 5–7. Meaning map with real word positions -->
+<div class="a" id="map" style="left:0;top:0;width:1080px;height:1920px"><svg id="lines" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg></div>
+<div class="a card" id="score" style="left:110px;top:250px;width:860px;height:200px;border-radius:32px;padding:16px 0;box-sizing:border-box">
+ <div class="row" id="r1"><span class="k">biryani · pulao</span><span class="bar"><i style="background:#FF6F61"></i></span><span class="v c">0.51</span></div>
+ <div class="row" id="r2"><span class="k">biryani · laptop</span><span class="bar"><i style="background:#1F6F8B"></i></span><span class="v" style="color:#1F6F8B">0.22</span></div>
+ <div class="row" id="r3" style="opacity:.25"><span class="k">అమ్మ · mother</span><span class="bar"><i style="background:#E0A800"></i></span><span class="v" style="color:#B07F00">?</span></div>
+</div>
+
+<!-- 8. అమ్మ / mother -->
+<div class="a card" id="home" style="left:140px;top:300px;width:800px;height:470px"><svg id="homeSvg" width="800" height="470" viewBox="0 0 800 470"></svg><div class="real">illustrated · warm home</div></div>
+<div class="a" id="wA" style="left:300px;top:900px"><div class="dot" style="background:#E0A800;width:52px;height:52px;margin:-26px"></div><div class="lab" id="wAl" style="top:-80px;font-size:76px;font-family:Telu">అమ్మ</div></div>
+<div class="a" id="wM" style="left:780px;top:900px"><div class="dot" style="background:#E0A800;width:52px;height:52px;margin:-26px"></div><div class="lab" id="wMl" style="top:-80px;font-size:72px">mother</div></div>
+<div class="a" id="stA" style="left:0;top:330px;width:1080px;height:200px"><div class="lab" style="left:540px;top:-20px;font-size:30px;color:#6E6E73;font-family:Telu,Outfit">అమ్మ · first 64 of 768 numbers</div><div class="strip" id="stAb"></div></div>
+<div class="a" id="stM" style="left:0;top:580px;width:1080px;height:200px"><div class="lab" style="left:540px;top:-20px;font-size:30px;color:#6E6E73">mother · first 64 of 768 numbers</div><div class="strip" id="stMb"></div></div>
+<div class="a" id="p94" style="left:540px;top:1060px"><div class="pillv" style="background:#E0A800;font-size:44px">similarity 0.94</div></div>
+
+<!-- 9. Not your language → your meaning -->
+<div class="a" id="tags" style="left:540px;top:760px">
+ <div class="lab" id="tg0" style="left:-250px;top:-150px;background:#fff;border-radius:24px;padding:10px 26px;box-shadow:0 10px 26px rgba(0,0,0,.12)">Telugu</div>
+ <div class="lab" id="tg1" style="left:250px;top:-150px;background:#fff;border-radius:24px;padding:10px 26px;box-shadow:0 10px 26px rgba(0,0,0,.12)">English</div>
+ <div class="lab" id="tg2" style="left:0;top:190px;background:#fff;border-radius:24px;padding:10px 26px;box-shadow:0 10px 26px rgba(0,0,0,.12);font-family:Deva">हिन्दी</div>
+</div>
+<div class="a" id="bigDot" style="left:540px;top:760px"><div id="glow" style="position:absolute;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(#FFD166cc,#FFD16600 62%)"></div><div class="dot" style="background:#FF6F61;width:70px;height:70px;margin:-35px;border-width:7px"></div></div>
+<div class="a h" id="nl" style="top:330px;font-size:104px">Not your <span style="position:relative;display:inline-block">language<i id="nlS" style="position:absolute;left:-8px;right:-8px;top:52%;height:12px;background:#FF6F61;border-radius:6px;transform-origin:left;transform:scaleX(0)"></i></span><span class="c">.</span></div>
+<div class="a h" id="ym" style="top:1010px;font-size:130px;font-weight:600">Your <span style="position:relative;display:inline-block;z-index:0">meaning<i class="hl" id="ymH"></i></span><span class="c">.</span></div>
+
+<!-- 10. End card -->
+<div class="a h" id="hT" style="top:300px;font-size:104px">Comment <span style="background:#FF6F61;color:#fff;border-radius:22px;padding:0 26px;font-weight:600">EMBED</span></div>
+<div class="a h" id="hS" style="top:440px;font-size:46px;color:#1D1D1F;font-weight:400">I'll show you your language in numbers</div>
+<div class="a card" id="hC" style="left:140px;top:540px;width:800px;height:140px;border-radius:70px"><div style="position:absolute;left:26px;top:26px;width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#8FDDE7,#1F6F8B)"></div><div style="position:absolute;left:136px;top:24px;font:500 24px Inter;color:#6E6E73">you · now</div><div id="hTy" style="position:absolute;left:136px;top:56px;font-size:52px;font-weight:600;color:#1D1D1F;font-family:Outfit,Telu"></div></div>
+<div class="a" id="hV" style="left:0;top:760px;width:1080px;height:200px"><div class="strip" id="hVb"></div><div class="lab" style="left:540px;top:236px;font-size:30px;color:#6E6E73;font-family:Telu,Outfit">తెలుగు → 768 numbers</div></div>
+<div class="a h" id="hF" style="top:1040px;font-size:44px;font-weight:600">Follow @encode.decode.ai</div>
+<div class="a h" id="hN" style="top:1110px;font-size:34px;color:#6E6E73;font-weight:400">Next: how does AI know which “bank” you mean?</div>
+<div class="a" id="hM" style="left:60px;top:1180px;width:900px;text-align:center;font:500 22px Inter;color:#6E6E73"><img src="../token-cost/mark.png" style="width:30px;height:30px;vertical-align:middle;border-radius:7px;margin-right:8px">made with sortNow Learn</div>
+
+<div id="tag"><b>AI, DECODED</b>#2 EMBEDDINGS<span>· @encode.decode.ai</span></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+<script src="data.js"></script><script src="timing.js"></script>
+<script>
+const $=id=>document.getElementById(id), W=window.W, E=window.EMB;
+const s=i=>W[i][0], e=i=>W[i][1];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), io=(t,a,d=.35)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const win=(t,a,b,fi=.35,fo=.3)=>eo(io(t,a,fi))*(1-eo(io(t,b,fo)));
+function set(id,o,{x=0,y=0,sc=1,r=0,blur=0}={}){const el=typeof id=='string'?$(id):id;el.style.opacity=o;el.style.transform=`translate(${x}px,${y}px) scale(${sc}) rotate(${r}deg)`;el.style.filter=blur>.05?`blur(${blur}px)`:''}
+
+// ---- scene times (all from the edited voice) ----
+const END=window.VOICE_END+1.1;
+const T={MAPDOT:s(13), CITY:e(15)+.05, X:s(16), THIS:s(19)-.05, BIR:s(21)-.2, ONLY:s(27)-.05, LISTEN:s(29)-.08, SIM:s(31)-.12,
+  BP:s(36)-.05, BL:s(41)-.05, MEAN:s(48)-.05, AMMA:s(55)-.2, DIFF:s(61)-.1, SO:s(68)-.05, NOT:s(69)-.1, MEANING:s(75)-.1, CTA:s(80)-.2, LOOP:END-.65, END};
+window.T=T; window.END=END;
+
+// ---- illustrations (stand-ins for the real shots) ----
+const svgNS='http://www.w3.org/2000/svg', mk=(p,tag,a)=>{const el=document.createElementNS(svgNS,tag);for(const k in a)el.setAttribute(k,a[k]);p.appendChild(el);return el};
+(function street(){const g=$('streetSvg');const d=mk(g,'defs',{});const lg=mk(d,'linearGradient',{id:'sky',x1:0,y1:0,x2:0,y2:1});
+ [['0','#1B607A'],['.42','#2A8CAE'],['.72','#FF9F8F'],['.9','#FFD166']].forEach(([o,c])=>mk(lg,'stop',{offset:o,'stop-color':c}));
+ mk(g,'rect',{width:1080,height:1920,fill:'url(#sky)'});
+ for(const [layer,col,base,hmin,hmax] of [[0,'#2B6F86',1330,300,700],[1,'#174D61',1420,380,900]]){let x=-40;let n=0;
+  while(x<1100){const w=110+rnd(layer*99+n)*140,h=hmin+rnd(layer*77+n*3)*(hmax-hmin);mk(g,'rect',{x,y:base-h,width:w,height:h+600,fill:col,rx:6});
+   for(let wy=base-h+40;wy<base-60;wy+=62)for(let wx=x+18;wx<x+w-30;wx+=40)if(rnd(wx*1.3+wy*.7+layer)>.55)mk(g,'rect',{x:wx,y:wy,width:20,height:30,rx:3,fill:'#FFD166',opacity:.55+rnd(wx+wy)*.4});
+   x+=w+8;n++}}
+ const lights=mk(g,'path',{d:'M-20 1060 Q270 1160 540 1080 T1100 1090',stroke:'#0E3442','stroke-width':3,fill:'none'});
+ for(let i=0;i<22;i++){const x=i*52,y=1060+Math.sin(i/21*Math.PI*2)*40+60*Math.sin(i/21*Math.PI);mk(g,'circle',{cx:x,cy:y+30,r:9,fill:['#FFD166','#FF6F61','#8FDDE7'][i%3]})}
+ mk(g,'rect',{x:0,y:1420,width:1080,height:500,fill:'#123E4E'});for(let i=0;i<8;i++)mk(g,'rect',{x:i*150+20,y:1600,width:80,height:12,rx:6,fill:'#FBFBFD',opacity:.5});
+ for(const [ax,ay,sc] of [[180,1470,1.15],[760,1520,.9]]){const a=mk(g,'g',{transform:`translate(${ax},${ay}) scale(${sc})`});
+  mk(a,'path',{d:'M0 0 Q10 -150 120 -160 L230 -160 Q260 -160 260 -120 L260 0 Z',fill:'#1D1D1F'});mk(a,'rect',{x:-10,y:-70,width:280,height:100,rx:30,fill:'#FFD166'});
+  mk(a,'rect',{x:20,y:-130,width:90,height:62,rx:10,fill:'#8FDDE7',opacity:.6});mk(a,'circle',{cx:40,cy:40,r:30,fill:'#0E2A35'});mk(a,'circle',{cx:220,cy:40,r:30,fill:'#0E2A35'})}
+})();
+(function city(){const g=$('citySvg');mk(g,'rect',{width:900,height:900,fill:'#F3EFE6'});
+ mk(g,'path',{d:'M560 120 C700 90 820 180 790 300 C760 410 610 400 560 320 C520 250 470 150 560 120Z',fill:'#BFE7EE'});
+ [[80,560,200,140],[620,620,180,160],[260,120,150,110]].forEach(([x,y,w,h])=>mk(g,'rect',{x,y,width:w,height:h,rx:30,fill:'#CFE8C8'}));
+ const road=(d,w)=>{mk(g,'path',{d,stroke:'#D9D2C3','stroke-width':w+8,fill:'none','stroke-linecap':'round'});mk(g,'path',{d,stroke:'#fff','stroke-width':w,fill:'none','stroke-linecap':'round'})};
+ for(let i=0;i<7;i++){road(`M${-20} ${80+i*130} L920 ${60+i*130+((i%2)?30:-10)}`,i==3?34:18);road(`M${70+i*130} -20 L${40+i*135} 920`,i==3?34:18)}
+ road('M-20 860 L900 40',40);
+})();
+(function grid(){const g=$('gridSvg');for(let y=360;y<1230;y+=60)for(let x=90;x<1000;x+=60)mk(g,'circle',{cx:x,cy:y,r:2.6,fill:'#1F6F8B',opacity:.22});
+ mk(g,'line',{x1:90,y1:810,x2:990,y2:810,stroke:'#1F6F8B','stroke-opacity':.12,'stroke-width':2});mk(g,'line',{x1:540,y1:360,x2:540,y2:1230,stroke:'#1F6F8B','stroke-opacity':.12,'stroke-width':2})})();
+function handi(g,cx,cy,sc){const a=mk(g,'g',{transform:`translate(${cx},${cy}) scale(${sc})`});
+ mk(a,'ellipse',{cx:0,cy:60,rx:190,ry:150,fill:'#B5612E'});mk(a,'ellipse',{cx:0,cy:30,rx:150,ry:110,fill:'#CE7A3F',opacity:.5});
+ mk(a,'ellipse',{cx:0,cy:-70,rx:170,ry:44,fill:'#8E4A22'});mk(a,'ellipse',{cx:0,cy:-78,rx:150,ry:34,fill:'#FFF3D6'});
+ for(let i=0;i<40;i++)mk(a,'circle',{cx:(rnd(i)-.5)*260,cy:-78+(rnd(i+9)-.5)*44,r:5+rnd(i+3)*4,fill:['#F4A23A','#FFD166','#E25B2C','#7DB46C'][i%4]});return a}
+(function bir(){const g=$('birSvg');const d=mk(g,'defs',{});const lg=mk(d,'linearGradient',{id:'warm',x1:0,y1:0,x2:1,y2:1});
+ mk(lg,'stop',{offset:0,'stop-color':'#FFE3C2'});mk(lg,'stop',{offset:1,'stop-color':'#FF9F8F'});mk(g,'rect',{width:800,height:440,fill:'url(#warm)'});
+ mk(g,'ellipse',{cx:400,cy:400,rx:340,ry:60,fill:'#8E4A22',opacity:.25});handi(g,400,250,1);
+ for(let i=0;i<3;i++)mk(g,'path',{id:'stm'+i,d:`M${330+i*70} 150 C${300+i*70} 110 ${360+i*70} 80 ${330+i*70} 30`,stroke:'#fff','stroke-width':12,fill:'none','stroke-linecap':'round',opacity:.7});})();
+(function home(){const g=$('homeSvg');const d=mk(g,'defs',{});const lg=mk(d,'linearGradient',{id:'hm',x1:0,y1:0,x2:0,y2:1});
+ mk(lg,'stop',{offset:0,'stop-color':'#FFD9B8'});mk(lg,'stop',{offset:1,'stop-color':'#F7A889'});mk(g,'rect',{width:800,height:470,fill:'url(#hm)'});
+ mk(g,'rect',{x:470,y:60,width:220,height:250,rx:16,fill:'#FFF6DE'});mk(g,'line',{x1:580,y1:60,x2:580,y2:310,stroke:'#F7C59A','stroke-width':10});mk(g,'line',{x1:470,y1:185,x2:690,y2:185,stroke:'#F7C59A','stroke-width':10});
+ mk(g,'path',{d:'M470 310 L250 470 L760 470 L690 310Z',fill:'#FFF6DE',opacity:.45});
+ mk(g,'circle',{cx:300,cy:190,r:52,fill:'#1F4E5F'});mk(g,'path',{d:'M200 470 C200 320 250 260 300 260 C360 260 410 320 420 470Z',fill:'#1F4E5F'});
+ mk(g,'path',{d:'M250 160 C260 120 340 110 352 170 C330 150 280 150 250 160Z',fill:'#16394A'});
+ mk(g,'circle',{cx:430,cy:300,r:36,fill:'#2A6A7F'});mk(g,'path',{d:'M370 470 C370 380 400 345 430 345 C470 345 495 380 500 470Z',fill:'#2A6A7F'});
+ mk(g,'path',{d:'M360 330 C380 360 400 380 420 380',stroke:'#1F4E5F','stroke-width':34,fill:'none','stroke-linecap':'round'})})();
+
+// thumbnails (stand-ins for real cut-outs)
+function thumb(kind){const d=document.createElement('div');d.className='a thumb';const sv=document.createElementNS(svgNS,'svg');sv.setAttribute('width',170);sv.setAttribute('height',170);sv.setAttribute('viewBox','0 0 170 170');d.appendChild(sv);
+ if(kind=='biryani'){mk(sv,'rect',{width:170,height:170,fill:'#FFE3C2'});handi(sv,85,100,.33)}
+ if(kind=='pulao'){mk(sv,'rect',{width:170,height:170,fill:'#E8F6EC'});mk(sv,'ellipse',{cx:85,cy:95,rx:70,ry:46,fill:'#fff'});mk(sv,'ellipse',{cx:85,cy:88,rx:48,ry:28,fill:'#FFF6DE'});for(let i=0;i<14;i++)mk(sv,'circle',{cx:50+rnd(i+40)*70,cy:76+rnd(i+60)*24,r:5,fill:i%3?'#7DB46C':'#F4A23A'})}
+ if(kind=='laptop'){mk(sv,'rect',{width:170,height:170,fill:'#E3F4F7'});mk(sv,'rect',{x:35,y:45,width:100,height:66,rx:6,fill:'#1F6F8B'});mk(sv,'rect',{x:42,y:52,width:86,height:52,rx:3,fill:'#8FDDE7'});mk(sv,'path',{d:'M22 118 L148 118 L138 128 L32 128Z',fill:'#1D1D1F'})}
+ $('map').appendChild(d);return d}
+
+// ---- map dots from real measured positions ----
+const MX=x=>540+x*640, MY=y=>815-y*600;
+const CL={biryani:'f',pulao:'f',idli:'f',dosa:'f',chai:'f',laptop:'t',phone:'t',keyboard:'t',computer:'t','అమ్మ':'m',mother:'m','నాన్న':'m',father:'m'};
+const COL={f:'#FF6F61',t:'#1F6F8B',m:'#E0A800'};
+const LOFF={biryani:[0,-46],pulao:[0,48],idli:[-74,8],dosa:[-80,0],chai:[-70,0],laptop:[0,48],phone:[0,46],keyboard:[0,-46],computer:[0,-46],'అమ్మ':[92,8],mother:[0,-48],'నాన్న':[30,48],father:[-40,-48]};
+const D={};Object.entries(E.map).forEach(([w,[x,y]],i)=>{const el=document.createElement('div');el.className='a';el.style.left=MX(x)+'px';el.style.top=MY(y)+'px';
+ el.innerHTML=`<div class="dot" style="background:${COL[CL[w]]}"></div><div class="lab" style="left:${LOFF[w][0]}px;top:${LOFF[w][1]}px;font-family:${/[a-z]/.test(w)?'Outfit':'Telu'}">${w}</div>`;$('map').appendChild(el);D[w]={el,x:MX(x),y:MY(y),i}});
+const TH={biryani:thumb('biryani'),pulao:thumb('pulao'),laptop:thumb('laptop')};
+const line=(id,col,dash)=>mk($('lines'),'line',{id,stroke:col,'stroke-width':7,'stroke-linecap':'round','stroke-dasharray':dash||'none',opacity:0});
+const L1=line('l1','#FF6F61'),L2=line('l2','#1F6F8B','2 16');
+const P1=document.createElement('div');P1.className='pillv';P1.style.background='#FF6F61';P1.textContent='0.51';$('map').appendChild(P1);
+const P2=document.createElement('div');P2.className='pillv';P2.style.background='#1F6F8B';P2.textContent='0.22';$('map').appendChild(P2);
+const halos=['f','t','m'].map((c,k)=>{const ws=Object.keys(CL).filter(w=>CL[w]==c),xs=ws.map(w=>D[w].x),ys=ws.map(w=>D[w].y);
+ const el=document.createElement('div');el.className='a';const x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-80,y1=Math.max(...ys)+80;
+ Object.assign(el.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px',borderRadius:'50%',background:COL[c]+'1c',border:`3px dashed ${COL[c]}55`});
+ el.innerHTML=`<div style="position:absolute;left:0;right:0;top:${c=='f'?'auto':'-44px'};bottom:${c=='f'?'-46px':'auto'};text-align:center;font-weight:600;font-size:26px;letter-spacing:.18em;color:${COL[c]}">${['FOOD','TECH','FAMILY'][k]}</div>`;
+ $('map').insertBefore(el,$('map').children[1]);return el});
+
+// number grid (real values of "biryani")
+(function(){const n=$('nums');E.vec.biryani.slice(0,24).forEach((v,i)=>{const d=document.createElement('div');d.className='nc';
+ Object.assign(d.style,{position:'absolute',left:(i%3)*280+'px',top:Math.floor(i/3)*50+'px',width:'270px',font:'500 38px Inter',color:v<0?'#FF6F61':'#1F6F8B',display:'flex',alignItems:'center',gap:'12px'});
+ d.innerHTML=`<span style="width:150px;text-align:right">${v<0?'−':''}${Math.abs(v).toFixed(4)}</span><i style="display:block;height:12px;border-radius:6px;width:${Math.abs(v)*900}px;background:currentColor;opacity:.5"></i>`;n.appendChild(d)});
+ const m=document.createElement('div');m.id='more';Object.assign(m.style,{position:'absolute',left:0,width:'840px',top:'420px',textAlign:'center',font:'500 34px Outfit',color:'#6E6E73'});m.textContent='… 768 numbers for one word';n.appendChild(m)})();
+// bar strips (real first 64 numbers)
+function strip(id,vec,col){const el=$(id);vec.slice(0,64).forEach((v,i)=>{const b=document.createElement('i');const h=Math.abs(v)*820;
+ Object.assign(b.style,{left:i*13+'px',height:h+'px',background:col,bottom:v>=0?'100px':(100-h)+'px'});el.appendChild(b)})}
+strip('stAb',E.vec['అమ్మ'],'#E0A800');strip('stMb',E.vec.mother,'#E0A800');strip('hVb',E.vec['తెలుగు'],'#1F6F8B');
+
+// grapheme helpers for glitch and typing
+const seg=new Intl.Segmenter(undefined,{granularity:'grapheme'}),G=t=>[...seg.segment(t)].map(x=>x.segment);
+const TE=G('భోజనం చేశావా?'),EN=G('Did you eat?');
+const NUMS=E.vec.biryani.slice(0,6).map(v=>(v<0?'−':'')+Math.abs(v).toFixed(3));
+function glitchText(arr,k,seed){return arr.map((c,i)=>c==' '?' ':(rnd(seed+i*13)<k?String(Math.floor(rnd(seed+i*7)*10)):c)).join('')}
+
+// ---- main frame function ----
+function base(t){
+ const w2=2*Math.PI/END;
+ $('b1').style.transform=`translate(${-200+120*Math.sin(t*w2*3)}px,${-150+80*Math.cos(t*w2*2)}px)`;
+ $('b2').style.transform=`translate(${620+90*Math.cos(t*w2*3)}px,${700+120*Math.sin(t*w2*2)}px)`;
+ $('b3').style.transform=`translate(${-120+100*Math.sin(t*w2*2+1)}px,${1350+90*Math.cos(t*w2*3)}px)`;
+ const loop=io(t,T.LOOP,.45);
+ // tag: hook + end card only
+ set('tag',Math.max(1-io(t,5.2,.4),win(t,T.CTA+.3,99)));$('tag').style.color=t<T.CITY||t>T.LOOP+.2?'#fff':'#1F6F8B';$('tag').querySelector('b').style.background=t<T.CITY||t>T.LOOP+.2?'#FF6F61':'#1F6F8B';$('tag').querySelector('span').style.color=t<T.CITY||t>T.LOOP+.2?'#E3F4F7':'#6E6E73';
+ // 1. street + bubbles
+ const stV=Math.max(1-io(t,T.CITY-.1,.4),loop);set('street',stV,{sc:1+.02*Math.sin(t*w2)});
+ const fr=Math.floor(t*30);
+ // Telugu bubble: visible at frame 0, glitch on "never", numbers on "sees numbers", fly away on "On a map"
+ let teK=0,teJ=0;if(t>s(1)&&t<s(1)+.55){teK=.25+.5*rnd(fr);teJ=1}
+ const toNum=t<T.LOOP?io(t,s(11),.5):0, fly=io(t,T.MAPDOT,.5);
+ $('bTeT').textContent=toNum>0?(toNum<1?glitchText(TE,toNum,fr):NUMS.slice(0,3).join('  ')):(teK?glitchText(TE,teK,fr):'భోజనం చేశావా?');
+ $('bTeT').style.fontFamily=toNum>=1?'Inter':'';$('bTeT').style.fontSize=toNum>=1?'58px':'';
+ $('bTeT').style.textShadow=teJ||(toNum>0&&toNum<1)?`${6*rnd(fr+1)}px 0 #FF6F61, ${-6*rnd(fr+2)}px 0 #2A8CAE`:'';
+ set('bTe',Math.max((1-fly),loop),{x:teJ?(rnd(fr+5)-.5)*24:0,y:(1-loop)*fly*-40});
+ let enK=0,enJ=0;if(t>s(5)&&t<s(5)+.55){enK=.25+.5*rnd(fr+50);enJ=1}
+ $('bEnT').textContent=toNum>0?(toNum<1?glitchText(EN,toNum,fr+50):NUMS.slice(3,6).join('  ')):(enK?glitchText(EN,enK,fr+50):'Did you eat?');
+ $('bEnT').style.fontFamily=toNum>=1?'Inter':'';$('bEnT').style.fontSize=toNum>=1?'58px':'';
+ $('bEnT').style.textShadow=enJ||(toNum>0&&toNum<1)?`${6*rnd(fr+3)}px 0 #FF6F61, ${-6*rnd(fr+4)}px 0 #2A8CAE`:'';
+ set('bEn',eo(io(t,s(4)-.15,.35))*(1-fly),{x:enJ?(rnd(fr+9)-.5)*24:0,y:(1-eo(io(t,s(4)-.15,.35)))*40});
+ // 2. city map, the X, then the meaning map
+ const cityV=win(t,T.CITY,T.THIS,.3,.5);set('city',cityV,{sc:.85+.15*back(io(t,T.CITY,.45))+.08*io(t,T.THIS,.6),blur:8*io(t,T.THIS,.5)});
+ set('pin',win(t,T.CITY+.05,T.THIS,.3,.3),{y:-60*(1-back(io(t,T.CITY+.05,.4)))});
+ const xk=io(t,T.X,.22);set('xx',xk*(1-io(t,T.THIS-.15,.25)),{sc:1.5-.5*back(xk),r:(1-xk)*-10});
+ const gridV=win(t,T.THIS,T.AMMA,.5,.4);set('grid',gridV);
+ set('mmEb',win(t,T.THIS+.2,T.BIR+.2,.4,.3));
+ set('soloDot',Math.max(win(t,e(15)-.2,T.CITY+.08,.25,.08),win(t,T.THIS+.1,T.BIR+.4,.3,.3)),{sc:1+.15*Math.sin(t*6)*(t>T.THIS?1:0)});
+ set('foot',Math.max(win(t,T.THIS+.4,T.BIR,.4,.3),win(t,T.SIM+.3,T.AMMA,.4,.3),win(t,T.DIFF,T.SO,.4,.3)));
+ // 3. biryani → numbers
+ const bc=win(t,T.BIR,T.ONLY,.45,.35);set('birCard',bc,{y:60*(1-eo(io(t,T.BIR,.45)))});
+ for(let i=0;i<3;i++){const p=$('stm'+i);p.setAttribute('transform',`translate(${8*Math.sin(t*3+i)},${-((t*40+i*30)%60)})`);p.setAttribute('opacity',.35+.35*Math.sin(t*4+i*2))}
+ const lift=eo(io(t,s(23),.45));set('birChip',win(t,s(22),T.ONLY,.3,.35),{y:-40+40*lift,sc:.8+.2*back(io(t,s(22),.35))});
+ set('birNote',win(t,s(23)+.25,T.ONLY,.35,.3));
+ const nk=io(t,s(25),.6), big=eio(io(t,T.ONLY,.6));
+ [...$('nums').children].forEach((c,i)=>{if(c.id=='more'){c.style.opacity=io(t,s(26)+.3,.4)*(1-io(t,T.LISTEN,.2));return}
+  const shown=i<12?io(t,s(25)+i*.05,.25):io(t,T.ONLY+.1+(i-12)*.04,.25);c.style.opacity=shown});
+ set('nums',(nk>0?1:0)*(1-io(t,T.LISTEN,.2)),{y:-500*big,sc:1+.12*big});
+ // 4. Now listen: freeze and dim
+ const dimV=win(t,T.LISTEN,T.SIM,.12,.3);$('dim').style.opacity=dimV*.96;set('listen',win(t,T.LISTEN+.05,T.SIM-.05,.2,.2),{sc:.94+.06*eo(io(t,T.LISTEN,.3))});
+ // 5–7. meaning map
+ const mapV=win(t,T.SIM,T.AMMA,.3,.35);set('map',mapV);
+ const focus=io(t,T.BP,.35)*(1-io(t,T.MEAN,.4));
+ Object.entries(D).forEach(([w,d])=>{const order={f:0,t:1,m:2}[CL[w]],a=T.SIM+.15+order*.45+(d.i%5)*.08,pk=io(t,a,.3);
+  let o=pk;if(['biryani','pulao'].includes(w))o*=1;else if(w=='laptop')o*=1-.7*focus*(1-io(t,T.BL,.3));else o*=1-.72*focus;
+  if(w=='pulao')o*=1-.45*io(t,T.BL,.3)*(1-io(t,T.MEAN,.4));
+  const pulse=(w=='biryani'||w=='pulao')?1+.25*Math.max(0,1-Math.abs(t-(w=='biryani'?s(36)+.55:s(38)+.55))/.25):1;
+  set(d.el,o,{sc:(.4+.6*back(pk))*pulse+(t>s(54)?.18*Math.max(0,1-Math.abs(t-s(54)-.1-d.i*.02)/.2):0)})});
+ const thumbAnim=(w,t0)=>{const k=io(t,t0,.3),sh=io(t,t0+.45,.35);set(TH[w],k*(1-sh),{x:D[w].x,y:D[w].y-130*(1-sh),sc:(.5+.5*back(k))*(1-.8*sh)})};
+ TH.biryani.style.left=TH.pulao.style.left=TH.laptop.style.left='0px';TH.biryani.style.top=TH.pulao.style.top=TH.laptop.style.top='0px';
+ thumbAnim('biryani',s(36)-.1);thumbAnim('pulao',s(38)-.1);thumbAnim('laptop',s(43)-.1);
+ const l1=eo(io(t,s(39)-.1,.4)),lO=1-io(t,T.MEAN,.4),b=D.biryani,p=D.pulao,l=D.laptop;
+ L1.setAttribute('x1',b.x);L1.setAttribute('y1',b.y);L1.setAttribute('x2',b.x+(p.x-b.x)*l1);L1.setAttribute('y2',b.y+(p.y-b.y)*l1);L1.setAttribute('opacity',(l1>0?1:0)*lO*(1-.6*io(t,T.BL,.3)));
+ set(P1,io(t,s(39)+.25,.3)*lO*(1-.5*io(t,T.BL,.3)),{x:(b.x+p.x)/2+70,y:(b.y+p.y)/2,sc:.7+.3*back(io(t,s(39)+.25,.3))});
+ const st=eio(io(t,s(44),Math.max(.4,e(46)-s(44))));
+ L2.setAttribute('x1',b.x);L2.setAttribute('y1',b.y);L2.setAttribute('x2',b.x+(l.x-b.x)*st);L2.setAttribute('y2',b.y+(l.y-b.y)*st);L2.setAttribute('opacity',(st>0?1:0)*lO);
+ set(P2,io(t,e(46)-.1,.3)*lO,{x:(b.x+l.x)/2,y:(b.y+l.y)/2-50,sc:.7+.3*back(io(t,e(46)-.1,.3))});
+ halos.forEach((h,k)=>set(h,io(t,s(52)-.2+k*.12,.4),{sc:.9+.1*eo(io(t,s(52)-.2+k*.12,.4))}));
+ // scoreboard
+ set('score',win(t,s(39)+.1,T.AMMA,.35,.3),{y:-30*(1-eo(io(t,s(39)+.1,.35)))});
+ $('r1').querySelector('i').style.width=(eo(io(t,s(39)+.2,.6))*E.sim['biryani-pulao']*100)+'%';
+ $('r2').style.opacity=.25+.75*io(t,e(46)-.1,.3);$('r2').querySelector('i').style.width=(eo(io(t,e(46),.6))*E.sim['biryani-laptop']*100)+'%';
+ // 8. అమ్మ / mother
+ set('home',win(t,T.AMMA,T.DIFF,.5,.4),{y:50*(1-eo(io(t,T.AMMA,.5))),sc:1+.03*io(t,T.AMMA,4)});
+ const together=eio(io(t,s(64),Math.max(.5,s(66)+.2-s(64))));
+ const aIn=eo(io(t,s(55)-.1,.45)),mIn=eo(io(t,s(58)-.15,.6));
+ set('wA',aIn*(1-io(t,T.SO-.05,.3)),{x:-160*(1-aIn)+together*210,y:0});
+ set('wM',mIn*(1-io(t,T.SO-.05,.3)),{x:160*(1-mIn)-together*210,y:0});
+ $('wAl').style.transform=`translate(calc(-50% - ${together*150}px),-50%)`;$('wMl').style.transform=`translate(calc(-50% + ${together*150}px),-50%)`;
+ set('stA',win(t,T.DIFF+.1,T.SO,.4,.35));set('stM',win(t,T.DIFF+.35,T.SO,.4,.35));
+ [...$('stAb').children].forEach((b,i)=>b.style.transform=`scaleY(${eo(io(t,T.DIFF+.1+i*.008,.3))})`);
+ [...$('stMb').children].forEach((b,i)=>b.style.transform=`scaleY(${eo(io(t,T.DIFF+.35+i*.008,.3))})`);
+ set('p94',win(t,s(66)+.05,T.SO+.4,.3,.3),{sc:.7+.3*back(io(t,s(66)+.05,.3))});
+ // 9. language peels off → meaning
+ const bd=win(t,T.SO+.35,T.CTA,.35,.25);const breathe=1+.08*Math.sin((t-T.SO)*5.5);
+ set('bigDot',bd,{sc:breathe*(1+.25*eo(io(t,s(77),.6)))});$('glow').style.opacity=.15+.85*io(t,s(76),.8);
+ set('tags',win(t,T.NOT,T.MEANING+.2,.35,.3));
+ ['tg0','tg1','tg2'].forEach((id,k)=>{const f=io(t,s(74)+k*.08,.8);set(id,1-f,{y:f*f*420,r:f*(k==1?40:-35)})});
+ set('nl',win(t,s(71)-.15,T.MEANING,.35,.3));$('nlS').style.transform=`scaleX(${eo(io(t,s(74)-.05,.3))})`;
+ set('ym',win(t,s(77)-.2,T.CTA,.35,.25),{sc:.9+.1*back(io(t,s(77)-.2,.4))+.06*Math.max(0,1-Math.abs(t-s(79)-.1)/.25)});
+ $('ymH').style.transform=`scaleX(${eo(io(t,s(79)-.05,.35))})`;
+ // 10. end card
+ const ec=t<T.LOOP+.3?1:0;
+ set('hT',win(t,T.CTA+.1,T.LOOP,.35,.3)*ec,{sc:.85+.15*back(io(t,T.CTA+.1,.4))});
+ set('hS',win(t,s(85)-.2,T.LOOP,.35,.3)*ec);
+ set('hC',win(t,s(81)-.1,T.LOOP,.35,.3)*ec,{y:30*(1-eo(io(t,s(81)-.1,.35)))});
+ const full=['E','M','B','E','D',' ',...G('తెలుగు')],n=Math.floor(cl((t-s(81)-.15)/.11,0,full.length));$('hTy').textContent=full.slice(0,n).join('')+(n<full.length&&Math.floor(t*3)%2?'|':'');
+ set('hV',win(t,s(88)-.2,T.LOOP,.35,.3)*ec);[...$('hVb').children].forEach((b,i)=>b.style.transform=`scaleY(${eo(io(t,s(88)-.2+i*.01,.3))})`);
+ set('hF',win(t,s(85)+.2,T.LOOP,.35,.3)*ec);set('hN',win(t,e(90)-.3,T.LOOP,.35,.3)*ec);set('hM',win(t,e(90)-.1,T.LOOP,.35,.3)*ec);
+}
+window.base=base;
+</script>
+<script src="fx.js"></script>
+</body></html>
