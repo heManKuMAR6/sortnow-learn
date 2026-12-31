@@ -48,12 +48,12 @@ function hideBroken(t) {
   });
 }
 // "It only sees numbers. On a map.": the numbers fly out of both messages into one dot
-const VALS = window.EMB.vec.biryani.concat(window.EMB.vec['అమ్మ']).slice(0, 40).map(v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(3));
+const VALS = window.EMB.vec['తెలుగు'].concat(window.EMB.vec.biryani).slice(0, 40).map(v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(3));
 function numFly(t) {
   const a = T.MAPDOT - .05, d = t - a, L = Math.max(.7, e(15) - .1 - a); if (d < 0 || d > L + .1) return;
   g.font = '600 40px Inter';
   VALS.slice(0, 18).forEach((v, i) => {
-    const top = i < 9, x0 = (top ? 150 : 370) + rnd(i) * 480, y0 = (top ? 610 : 850) + rnd(i + 50) * 60;
+    const top = i < 9, x0 = 260 + rnd(i) * 560, y0 = (top ? 520 : 870) + rnd(i + 50) * 70;
     const k = Math.min(1, Math.max(0, (d - rnd(i + 9) * .25) / (L - .25))), q = k * k * (3 - 2 * k);
     const sw = Math.sin(q * Math.PI) * (rnd(i + 3) - .5) * 260;
     const x = x0 + (540 - x0) * q + sw, y = y0 + (780 - y0) * q - Math.sin(q * Math.PI) * 120;

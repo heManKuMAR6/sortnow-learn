@@ -2,17 +2,18 @@
 
 All shots are photorealistic and original: no readable text, signs, logos or brand names in the footage. All text goes in as overlays. The meaning map stays clean and minimal (our own animation), and the mother-and-child frame stays illustrated.
 
+The street shot is dropped: the opening is now pastel word cards, like the Tokens reel.
+
 Workflow: first a still keyframe (to check the look cheaply), then animate only the two shots that move.
 
 | # | Shot | Where it's used | What gets generated | Model | Credits |
 |---|---|---|---|---|---|
-| 1 | Ameerpet street, golden hour | 0–6.6 s hook + the loop ending | 9:16 still, then a 7 s 1080p video from it (no audio) | still: nano_banana_3 · video: happy_wan | 0.75 + 28 |
 | 2 | Biryani handi, steam | 9.4–12.7 s card + the round biryani cut-out on the map | 16:9 still, then a 5 s 1080p video (no audio) | nano_banana_3 · happy_wan | 0.75 + 20 |
 | 3 | Pulao plate, same light | round cut-out on the map | 1:1 still | nano_banana_3 | 0.75 |
 | 4 | Laptop on a coaching-centre desk | round cut-out on the map | 1:1 still | nano_banana_3 | 0.75 |
-| | **Total** | | | | **≈ 51 credits** |
+| | **Total** | | | | **≈ 22.25 credits** |
 
-Your Higgsfield balance is **0 credits** (free plan), so credits are needed before generating. Budget about 25 more if one video needs a retake.
+Your Higgsfield balance is **0 credits** (free plan), so credits are needed before generating. Budget about 20 more if the video needs a retake.
 
 ## Prompts
 
