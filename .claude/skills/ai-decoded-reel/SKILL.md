@@ -31,7 +31,8 @@ For every script, write down: **which level is it, and what one element moves it
 Every script must have:
 - **Stakes first, concept second.** Open on a relatable scene or problem the viewer has, then name the concept.
 - **One "a little more than reality" line.** The measured number, plus what it means for *them* personally (identity, language, exam, family). This is the share trigger.
-- **One save asset**, gated by the keyword (a checklist, a prompt, their own measurement).
+- **One save asset**, gated by the keyword (a checklist, a prompt, their own measurement). **Build it before the post goes live**, in `reels/plan/assets/`.
+- **About 90 words** (30–45 s at the creator's slow pace). Trim explanation lines, never the stakes or the proof. Avoid tongue-twisters (say "words around it", not "neighbours").
 - **Fingerprint:** the same opening move, series tag, tortoise bar, the creator's voice, and one Hyderabad/Telugu example.
 
 ## Look
@@ -61,7 +62,7 @@ Every script must have:
 15. **Deliver**: `draft/…-vN.mp4` for reviews (gitignored), `final/<topic>-final.mp4` committed. Then the post kit `final/POST.md`: cover frame, caption (hook line, 3–5 lines of value, the keyword CTA, a few hashtags), pinned comment, changelog. Model `reels/token-cost/final/POST.md`.
 
 ## Daily pipeline: roles
-The creator (Hemanth) is in **Plano, America/Chicago**: use CT for any times. Post at 8:30am CT (8pm IST).
+The creator (Hemanth) is in **Plano, America/Chicago**: use CT for any times. Post at 8:00am CT (7:30pm IST), the same time as Tokens.
 1. **Claude writes the scripts**, planned in `reels/plan/PLAYBOOK-2-WEEKS.md` (measured numbers in `reels/plan/measurements-*.json`). Fill any `[X]` placeholders by measuring the day before recording, and extend the plan before it runs out.
 2. **Hemanth** records the voice (about 2 minutes) and sends the MP3 to a Claude session.
 3. **Claude** takes over at the voice step: steps 4–14, edit, mix, captions, final video, post kit.
