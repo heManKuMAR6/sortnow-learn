@@ -1,6 +1,6 @@
 # AI, Decoded — topic backlog
 
-Status: `done` · `in progress` · `next` · `idea`. The daily run takes the first `next`, then promotes the first `idea` to `next`.
+Status: `done` · `in progress` · `next` · `idea`. One shared list. Muse picks each day's topic (7:00am CT); Claude marks it `in progress` when the voice arrives and `done` when the final ships.
 
 | # | Topic | Hook idea | Keyword | Status |
 |---|---|---|---|---|
