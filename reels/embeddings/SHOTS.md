@@ -1,3 +1,17 @@
+# Photo stills for the Embeddings reel
+
+**Made for free with an open model, not Higgsfield.** SDXL-Turbo (Stability AI, from Hugging Face) ran on this machine's CPU, about 6 s per image. Two candidates per shot; the picks are in `shots/`:
+
+- `shots/biryani.jpg`: copper handi of dum biryani. Soft steam and a slow push-in are added in the animation.
+- `shots/pulao.jpg`: plate of vegetable pulao, same warm light.
+- `shots/laptop.jpg`: laptop on a coaching-centre desk, students blurred behind.
+
+Checked: no readable text, signs or logos. All text in the reel is overlay.
+
+---
+
+*Original Higgsfield plan, kept for reference (not used):*
+
 # Higgsfield shots for the Embeddings reel (for approval, nothing generated yet)
 
 All shots are photorealistic and original: no readable text, signs, logos or brand names in the footage. All text goes in as overlays. The meaning map stays clean and minimal (our own animation), and the mother-and-child frame stays illustrated.
