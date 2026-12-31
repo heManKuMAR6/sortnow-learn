@@ -12,7 +12,7 @@ Learned from the first two reels: `reels/token-cost/` (#1 Tokens) and `reels/emb
 - Account: **@encode.decode.ai**, brand sortNow Learn. Audience: Telugu/English-speaking students and young professionals in Hyderabad (Ameerpet coaching-centre crowd).
 - Series: **"AI, Decoded"**, one concept per reel, ~45 s, seamless loop, one keyword CTA.
 - Each reel: a callback to the previous one (e.g. "remember Part 1?"), and a teaser line for the next on the end card.
-- Topic backlog and status: `reels/TOPICS.md`, the one shared list. Muse picks the topic; Claude marks it `in progress` when the voice arrives and `done` at the final.
+- Topic backlog and status: `reels/TOPICS.md`, the one shared list. Mark a topic `in progress` when the voice arrives and `done` at the final.
 
 ## House rules (from the creator — never break)
 - **Voice is the creator's own, recorded by them. No face, no AI presenter, no AI man lip-syncing, no synthetic voice standing in for theirs in a final.**
@@ -51,12 +51,12 @@ Learned from the first two reels: `reels/token-cost/` (#1 Tokens) and `reels/emb
 14. **QA**: stills at key beats; loop frame matches frame 0 (blobs/drift periodic over END, particles faded); no label overlaps; sound-off test — a first-time viewer must follow from captions + visuals alone (add tiny legends like "closer dots = more similar meaning" where needed); no working labels on screen. State honestly what wasn't checked (e.g. audio not heard by ear).
 15. **Deliver**: `draft/…-vN.mp4` for reviews (gitignored), `final/<topic>-final.mp4` committed. Then the post kit `final/POST.md`: cover frame, caption (hook line, 3–5 lines of value, the keyword CTA, a few hashtags), pinned comment, changelog. Model `reels/token-cost/final/POST.md`.
 
-## Daily pipeline: one starter, clear roles
-The creator (Hemanth) is in **Plano, America/Chicago**: use CT for any times or schedules.
-1. **Morning, 7:00am CT: Muse** (the creator's other assistant, own scheduled run) brings the topic, a simple script and the measured numbers. **Muse is the only topic picker; Claude runs no scheduled topic or script job.**
-2. **Hemanth** records the voice (about 2 minutes) and sends the MP3 plus Muse's approved script/measurements to a Claude session.
-3. **Claude** (this skill) takes over at the voice step: confirms or re-measures the numbers (step 1 check only, never swapping the approved topic), then steps 4–14, edit, mix, captions, final video.
-4. **Muse** does the final check, the caption, the pinned comment and the posting schedule. Claude only writes the post kit when asked.
+## Daily pipeline: roles
+The creator (Hemanth) is in **Plano, America/Chicago**: use CT for any times. Post at 8:30am CT (8pm IST).
+1. **Claude writes the scripts**, planned in `reels/plan/PLAYBOOK-2-WEEKS.md` (measured numbers in `reels/plan/measurements-*.json`). Fill any `[X]` placeholders by measuring the day before recording, and extend the plan before it runs out.
+2. **Hemanth** records the voice (about 2 minutes) and sends the MP3 to a Claude session.
+3. **Claude** takes over at the voice step: steps 4–14, edit, mix, captions, final video, post kit.
+4. Topic order should follow the Axiom course (axiom.theschoolofai.in, sign-in only) when Hemanth shares where he is.
 Never post to Instagram or anywhere else without the creator's explicit go-ahead for that specific post.
 
 ## Git

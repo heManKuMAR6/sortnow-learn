@@ -1,21 +1,21 @@
 # AI, Decoded — topic backlog
 
-Status: `done` · `in progress` · `next` · `idea`. One shared list. Muse picks each day's topic (7:00am CT); Claude marks it `in progress` when the voice arrives and `done` when the final ships.
+Status: `done` · `in progress` · `next` · `planned` · `idea`. One shared list. Scripts for #3–#12 are in `reels/plan/PLAYBOOK-2-WEEKS.md` (Claude writes the scripts).
 
-| # | Topic | Hook idea | Keyword | Status |
+| # | Topic | Keyword | Post date (CT) | Status |
 |---|---|---|---|---|
-| 1 | Tokens | AI reads Telugu at a higher token cost | — | done (`reels/token-cost/`) |
-| 2 | Embeddings | AI only sees numbers; meaning lives on a map | EMBED | done (`reels/embeddings/`) |
-| 3 | Attention | How does AI know which "bank" you mean? (river bank vs SBI bank) | BANK | next |
-| 4 | Prediction | AI just guesses the next word — watch it guess yours | GUESS | idea |
-| 5 | Hallucination | Why AI confidently lies (it's still just guessing) | TRUTH | idea |
-| 6 | Temperature | Same question, different answers — the "spice level" dial | SPICE | idea |
-| 7 | Context window | Why AI forgets the start of a long chat | MEMORY | idea |
-| 8 | Training vs prompting | Did you teach AI, or just ask it? | TEACH | idea |
-| 9 | Fine-tuning | Turning a general AI into a Telugu tutor | TUNE | idea |
-| 10 | RAG | How AI answers from *your* notes | NOTES | idea |
-| 11 | AI agents | AI that does tasks, not just talks | AGENT | idea |
-| 12 | Multimodal | How AI "sees" a biryani photo | SEE | idea |
-| 13 | Bias | Whose language does AI learn most from? | FAIR | idea |
-| 14 | Parameters | What "70 billion parameters" actually means | SIZE | idea |
-| 15 | Prompting | One line that makes AI answer better | PROMPT | idea |
+| 1 | Tokens | — | posted | done (`reels/token-cost/`) |
+| 2 | Embeddings | EMBED | — | done (`reels/embeddings/`) |
+| 3 | Attention — which "bank"? | BANK | Fri Jan 1 | next |
+| 4 | Prediction — AI only guesses | GUESS | Sat Jan 2 | planned |
+| 5 | Temperature — the spice dial | SPICE | Sun Jan 3 | planned |
+| 6 | Hallucination — Srinivasan on Mars | TRUTH | Tue Jan 5 | planned |
+| 7 | Context window — why AI forgets | MEMORY | Wed Jan 6 | planned |
+| 8 | Training data — millions of books | BOOKS | Thu Jan 7 | planned |
+| 9 | Parameters — the knobs | SIZE | Sat Jan 9 | planned |
+| 10 | The Chinchilla law | CHINCHILLA | Sun Jan 10 | planned |
+| 11 | Fine-tuning — the coaching centre | TUNE | Tue Jan 12 | planned |
+| 12 | RAG — AI reads your notes | NOTES | Wed Jan 13 | planned |
+| 13 | Agents | AGENT | | idea |
+| 14 | Multimodal — how AI sees a biryani photo | SEE | | idea |
+| 15 | Prompting | PROMPT | | idea |
