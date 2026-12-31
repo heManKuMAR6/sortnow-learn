@@ -1,0 +1,18 @@
+{
+ "I went to the bank.": {
+  "river": 0.51,
+  "money": 0.92
+ },
+ "I sat on the bank.": {
+  "river": 0.73,
+  "money": 0.55
+ },
+ "I went to the bank to fish.": {
+  "river": 0.73,
+  "money": 0.69
+ },
+ "I went to the bank near the river to deposit my salary.": {
+  "river": 0.7,
+  "money": 0.76
+ }
+}

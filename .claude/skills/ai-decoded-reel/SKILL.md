@@ -25,6 +25,15 @@ Learned from the first two reels: `reels/token-cost/` (#1 Tokens) and `reels/emb
 - No on-screen working labels in finals ("stand-in", "illustrated · …", "real shot", etc.). Grep `reel.html` for `class="real"` before exporting.
 - Spend nothing without asking: no paid generation (Higgsfield or other) unless the creator approves prompts and cost first. Default to free tools.
 
+## Story Ladder check (before any script is recorded)
+Kallaway's 6 levels: 1 Reporter (just facts), 2 Illusionist (hook, curiosity), 3 Champion (stakes, someone to root for), 4 Architect (arcs, loops), 5 Translator (clarity anyone follows), 6 Maestro (unmistakable fingerprint).
+For every script, write down: **which level is it, and what one element moves it up one.** A Level 1 script is not recorded.
+Every script must have:
+- **Stakes first, concept second.** Open on a relatable scene or problem the viewer has, then name the concept.
+- **One "a little more than reality" line.** The measured number, plus what it means for *them* personally (identity, language, exam, family). This is the share trigger.
+- **One save asset**, gated by the keyword (a checklist, a prompt, their own measurement).
+- **Fingerprint:** the same opening move, series tag, tortoise bar, the creator's voice, and one Hyderabad/Telugu example.
+
 ## Look
 - Pastel light background with drifting blobs (teal #8FDDE7, coral #FF6F61, yellow #FFD66B), deep teal text #1F6F8B, near-black #1D1D1F. Fonts from `reels/token-cost/fonts` (Outfit, Inter, Telugu).
 - Opening like the Tokens reel: big white word cards, crossed out / glitched, turning into real numbers. **No chat bubbles or cartoon street scenes.**

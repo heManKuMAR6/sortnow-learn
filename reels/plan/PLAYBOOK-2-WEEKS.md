@@ -51,6 +51,47 @@ Show the model name or paper in tiny text on every frame with a number.
 
 ---
 
+## Story Ladder grades (Claude's self-grade, for Muse to check)
+
+| Draft | Level now | Missing | Move up with | Save asset |
+|---|---|---|---|---|
+| #3 Attention | 4 (callback loop, clear) | Stakes come late; opens on the concept | Open on "AI misreads you" and use the measured vague-sentence result (rewritten below as v2) | 3-line context trick that stops AI misreading you |
+| #4 Prediction | 4–5 (viewer plays along) | No personal stakes | "Your exam answer from AI is a guess, not a fact" | AI's top-5 guesses for your half-sentence |
+| #5 Temperature | 4 | Analogy before stakes | Open on "same question, two different answers: which do you trust?" | Spice-level cheat sheet: which setting for exams, code, stories |
+| #6 Hallucination | 5 (strong scene, real output) | Personal line | "It will invent your history too, with full confidence" | 3-step fact check |
+| #7 Context window | 4 | Stakes too generic | "Your Telugu chat fills its memory faster, so it forgets you first" (Part 1 measured Telugu costs more tokens) | Your chat's token count |
+| #12 RAG | 4–5 (database→DBMS reveal) | Stakes | "AI can't see your notes. Here's how to make it" | Build-your-own notes bot steps |
+| Agents | not written | | | |
+
+## #3 Attention v2 (ladder-revised: stakes first)
+
+> You send AI a message… and it **misreads** you. ( … ) Why?
+> Because AI doesn't read every word equally. It decides where to look. That's **attention.**
+> Try this. "I went to the bank." No clues.
+> AI decides: **money.** 0.92 sure.
+> Now: "I went to the bank to **fish.**" River or money? It's almost a tie. **0.73** versus **0.69.**
+> It can barely tell.
+> Give it the right neighbours, "river", "water", and the meaning flips.
+> Last time I told you AI turns words into numbers. But here the numbers move. With every word around it.
+> So when AI gets *you* wrong, it's not stupid. Your sentence just didn't give it the **neighbours.**
+> అర్థం context లోనే ఉంది.
+> Comment **BANK** and I'll send you my 3-line context trick, so AI stops misreading you.
+> Next: AI doesn't think. It **guesses.** Watch it guess yours.
+
+**Ladder:**
+- **Champion:** the viewer is the one being misread.
+- **More than reality:** "it's not stupid, your sentence didn't give it the neighbours".
+- **Architect:** callback to Part 2 plus the next-reel loop.
+- **Save:** the context trick.
+- **Fingerprint:** the Telugu line and the bank example.
+
+**Proof (bert-base-uncased, `measurements-3.json`):**
+- "I went to the bank.": money 0.92 / river 0.51.
+- "…to fish.": river 0.73 / money 0.69.
+- Earlier: river vs money bank 0.49, money vs loan 0.83.
+
+---
+
 ## #3 Attention: "Which bank?" (keyword BANK)
 
 > **Bank.** ఏ bank? ( … )
