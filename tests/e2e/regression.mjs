@@ -29,8 +29,8 @@ ok(noPhone.status() === 400, 'lead without a phone is refused');
 const noConsent = await ctx.request.post(B + '/api/leads', { data: { name: 'P', email: 'p@example.com', phone: '+1 214 555 0100', path: '/ig/skills' } });
 ok(noConsent.status() === 400, 'lead without agreement is refused');
 await pg.fill('input[name=phone]', '+1 214 555 0100'); await pg.check('input[type=checkbox]');
-await pg.click('button:has-text("Unlock this drop")'); await pg.waitForSelector('text=Try this prompt', { timeout: 8000 });
-ok(await pg.locator('text=Follow this skill one step at a time').count() > 0, 'drop unlocks after lead form');
+await pg.click('button:has-text("Unlock this drop")'); await pg.waitForSelector('text=# Resume Tailor', { timeout: 8000 });
+ok(await pg.locator('text=Build your own').count() > 0, 'drop unlocks after lead form');
 await shot('03-unlocked');
 
 // 3 sign up

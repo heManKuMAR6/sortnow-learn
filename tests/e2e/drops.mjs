@@ -22,7 +22,7 @@ const saved=await lead.request.post(B+'/api/leads',{data:{name:'Lee Lead',email:
 ok(saved.ok(),'lead form still works for lead-gated drops');
 const leadHtml=await (await lead.request.get(B+'/ig/break')).text();
 ok(!leadHtml.includes(SECRET),'a lead cookie does not unlock a members-only drop');
-ok((await (await lead.request.get(B+'/ig/skills')).text()).includes('Follow this skill one step at a time'),'the lead cookie still unlocks the lead-gated drop');
+ok((await (await lead.request.get(B+'/ig/skills')).text()).includes('name: resume-tailor'),'the lead cookie still unlocks the lead-gated drop');
 
 // --- sign up from the drop and come straight back
 const mem=await b.newContext({viewport:{width:1280,height:900}}); const pg=await mem.newPage();
