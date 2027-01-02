@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AiIcon } from "@/components/AiIcon";
 import { LeadForm } from "@/components/LeadForm";
 import { PuzzleMark } from "@/components/PuzzleMark";
@@ -5,7 +6,10 @@ import type { IgPost } from "@/lib/ig-posts";
 
 /** What a visitor sees before they leave their details. None of the drop itself is in this HTML. */
 export function LockedDrop({ post }: { post: IgPost }) {
+  const member = post.gate === "member";
+  const back = encodeURIComponent(`/ig/${post.slug}`);
   const inside = [
+    ...(post.file ? ([{ icon: "target", text: `${post.file.title}, ready to copy or download` }] as const) : []),
     { icon: "prompt", text: "A prompt you can copy and use today" },
     { icon: "bulb", text: `${post.notes.length} short notes that make it stick` },
     ...(post.resources?.length
@@ -40,8 +44,26 @@ export function LockedDrop({ post }: { post: IgPost }) {
       </div>
       <div className="glass p-6 sm:p-7 md:sticky md:top-24">
         <h2 className="text-3xl">Unlock it, free</h2>
-        <p className="mt-1 mb-5 text-secondary">Tell us who you are and it opens right here. No account needed.</p>
-        <LeadForm cta="Unlock this drop" />
+        {member ? (
+          <>
+            <p className="mt-1 mb-5 text-secondary">
+              This drop is for members. Create a free account (or sign in) and you come straight back here, unlocked.
+            </p>
+            <div className="grid gap-3">
+              <Link href={`/signup?next=${back}`} data-track={`ig-member-signup-${post.slug}`} className="pill-coral text-center">
+                Create a free account
+              </Link>
+              <Link href={`/login?next=${back}`} data-track={`ig-member-login-${post.slug}`} className="text-link text-center">
+                I already have an account
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="mt-1 mb-5 text-secondary">Tell us who you are and it opens right here. No account needed.</p>
+            <LeadForm cta="Unlock this drop" />
+          </>
+        )}
       </div>
     </div>
   );

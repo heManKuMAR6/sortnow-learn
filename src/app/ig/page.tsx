@@ -14,7 +14,7 @@ export default function IgIndexPage() {
     <div className="max-w-2xl">
       <p className="eyebrow">Reel drops</p>
       <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">The prompts behind the reels<span className="dot">.</span></h1>
-      <p className="mt-4 text-secondary">Every reel gets its own drop: a prompt, the notes, and links to keep. Open one and leave your name and email to unlock it.</p>
+      <p className="mt-4 text-secondary">Every reel gets its own drop: a prompt, the notes, and links to keep. Open one to unlock it: most need your name and email, some need a free account.</p>
       <ul className="mt-10 grid gap-8">
         {posts.map((post) => (
           <li key={post.slug}>

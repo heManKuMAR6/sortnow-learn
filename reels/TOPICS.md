@@ -6,7 +6,8 @@ Status: `done` · `in progress` · `next` · `planned` · `idea`. One shared lis
 |---|---|---|---|---|
 | 1 | Tokens | — | posted | done (`reels/token-cost/`) |
 | 2 | Embeddings | EMBED | Fri Jan 1 | done (`reels/embeddings/`) |
-| 3 | Attention — which "bank"? | BANK | Sat Jan 2 | next |
+| 3 | The jailbreak — Pliny, 8 → 19 tokens | BREAK | Sat Jan 2 | in progress (drop: /ig/break) |
+| 3b | Attention — which "bank"? (moves to Part 4) | BANK | Sun Jan 3 | next |
 | 4 | Prediction — AI only guesses | GUESS | Sun Jan 3 | planned |
 | 5 | Temperature — the spice dial | SPICE | Mon Jan 4 | planned |
 | 6 | Hallucination — Srinivasan on Mars | TRUTH | Wed Jan 6 | planned |

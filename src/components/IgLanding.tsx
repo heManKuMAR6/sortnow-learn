@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PuzzleMark } from "@/components/PuzzleMark";
+import { NewsletterInline } from "@/components/NewsletterInline";
 import { Reveal } from "@/components/Reveal";
-import type { IgPost } from "@/lib/ig-posts";
+import type { IgFile, IgPost } from "@/lib/ig-posts";
 
 const marks = [25, 50, 75, 100] as const;
 const seen = new Set<string>();
@@ -81,7 +82,70 @@ function CopyPrompt({ text }: { text: string }) {
   );
 }
 
-export function IgLanding({ post }: { post: IgPost }) {
+function copyText(text: string) {
+  return navigator.clipboard.writeText(text).catch(() => {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  });
+}
+
+function FileBlock({ file, slug }: { file: IgFile; slug: string }) {
+  const [copied, setCopied] = useState(false);
+
+  function download() {
+    const url = URL.createObjectURL(new Blob([file.content], { type: "text/markdown;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  return (
+    <>
+      <h2 className="text-2xl">{file.title}</h2>
+      <pre className="prompt-block">{file.content}</pre>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button type="button" className="pill-coral" data-track={`ig-file-download-${slug}`} onClick={download}>
+          Download {file.filename}
+        </button>
+        <button
+          type="button"
+          className="pill-coral"
+          data-track={`ig-file-copy-${slug}`}
+          onClick={() =>
+            void copyText(file.content).then(() => {
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 1800);
+            })
+          }
+        >
+          {copied ? "Copied" : "Copy it"}
+        </button>
+      </div>
+      <p className="mt-6 text-sm font-semibold text-secondary">How to use it</p>
+      <ul className="mt-2 grid max-w-xl gap-2">
+        {file.howToUse.map((step) => (
+          <li key={step} className="flex gap-3">
+            <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-mint" />
+            <span>{step}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function IgLanding({ post, signedIn = false }: { post: IgPost; signedIn?: boolean }) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -114,6 +178,12 @@ export function IgLanding({ post }: { post: IgPost }) {
             <p className="mt-2 max-w-xl">{post.sample}</p>
           </div>
         </Reveal>
+
+        {post.file ? (
+          <Reveal className="mt-14" delay={0.05}>
+            <FileBlock file={post.file} slug={post.slug} />
+          </Reveal>
+        ) : null}
 
         <Reveal className="mt-14" delay={0.05}>
           <h2 className="text-2xl">Try this prompt</h2>
@@ -156,6 +226,16 @@ export function IgLanding({ post }: { post: IgPost }) {
             ))}
           </ul>
         </Reveal>
+
+        {signedIn ? (
+          <Reveal className="mt-14" delay={0.05}>
+            <h2 className="text-2xl">Get the next drop by email</h2>
+            <p className="mt-2 max-w-xl text-secondary">One short email when a new reel and its drop go up. Unsubscribe any time.</p>
+            <div className="mt-4 max-w-xl">
+              <NewsletterInline signedIn />
+            </div>
+          </Reveal>
+        ) : null}
 
         <Reveal className="mt-14" delay={0.05}>
           <h2 className="text-2xl">Keep going</h2>

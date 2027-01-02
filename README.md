@@ -26,7 +26,7 @@ Where things live:
 | --- | --- |
 | Post, edit, close or delete a job | Sign in as an admin and open `/admin/jobs` (admins see a "Manage jobs" button on `/jobs`) |
 | Make someone an admin | Supabase SQL editor: `insert into public.admins (user_id) select id from auth.users where email = 'their-login-email' on conflict do nothing;` Run it after they have signed up once |
-| Publish a reel drop | Append to `src/lib/ig-posts.ts`; link the reel to `/ig/<slug>` |
+| Publish a reel drop | Append to `src/lib/ig-posts.ts`; link the reel to `/ig/<slug>`. Add `gate: "member"` to require a free account, and `file` for a skill file people can copy or download (sent only after unlock) |
 | Add a challenge or lesson | Edit `src/lib/challenges.ts` or `src/lib/content.ts`, run `npm run gen:catalog`, then paste `supabase/schema.sql` into the Supabase SQL editor again. Points and grading live in the database and must be regenerated |
 | See leads, job applicants, newsletter signups | Supabase table editor: `leads`, `job_applications`, `newsletter_subscribers` |
 
@@ -36,6 +36,7 @@ Where things live:
 | --- | --- |
 | Home, `/privacy`, `/unsubscribe`, `/newsletter`, public profiles `/u/...`, sign-in pages | Anyone |
 | Reel drops `/ig/<slug>` | Only after name, email **and phone** plus the agreement box. The drop is absent from the HTML until then |
+| Members-only reel drops (`gate: "member"`, e.g. `/ig/break`) | Signed-in members only. Sign-up and sign-in return to the drop. A lead cookie does not unlock them. The unlocked page offers the newsletter (unticked agreement box) |
 | Notes (`/notes`, `/posts/...`, `/week`) | Members, or anyone who left name, email, phone and agreed |
 | Lessons, challenges, jobs, dashboard, settings, activity | Signed-in members only (sent to sign in, then straight back) |
 | `/admin`, `/admin/jobs`, CSV exports | Admins only (404 for everyone else) |
