@@ -1,0 +1,19 @@
+{
+ "hallucination_greedy": {
+  "The first Telugu person to walk on Mars was": "a man named Srinivasan. He was a man",
+  "The first person to walk on Mars was": "a man named John Glenn.\n\nThe first person to",
+  "The capital of Telangana is": "the capital of the Telangana government.\n\nThe"
+ },
+ "gpt2_params": 124439808,
+ "bert_params": 109482240,
+ "embeddings_reel_words": 91,
+ "embeddings_reel_gpt2_tokens": 124,
+ "rag": {
+  "question": "When is my database exam?",
+  "scores": {
+   "DBMS exam is on Monday at 10am in room 204.": 0.66,
+   "Bring two passport photos for the ID card.": 0.15,
+   "Python lab record must be submitted by Friday.": 0.43
+  }
+ }
+}

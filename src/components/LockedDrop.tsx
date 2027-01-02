@@ -1,13 +1,16 @@
+import Link from "next/link";
 import { AiIcon } from "@/components/AiIcon";
 import type { IconName } from "@/lib/challenges";
 import { GoogleButton } from "@/components/GoogleButton";
 import { LeadForm } from "@/components/LeadForm";
 import { PuzzleMark } from "@/components/PuzzleMark";
-import { GOOGLE_LEAD_CONSENT_TEXT } from "@/lib/consent";
+import { GOOGLE_LEAD_CONSENT_TEXT, SIGNUP_CONSENT_TEXT } from "@/lib/consent";
 import type { IgPost } from "@/lib/ig-posts";
 
 /** What a visitor sees before they leave their details. None of the drop itself is in this HTML. */
 export function LockedDrop({ post }: { post: IgPost }) {
+  const member = post.gate === "member";
+  const back = encodeURIComponent(`/ig/${post.slug}`);
   const promptCount = 1 + (post.prompts?.length ?? 0);
   const inside: { icon: IconName; text: string }[] = [
     ...(post.skillFile ? ([{ icon: "target", text: "The full skill file from the reel, ready to copy" }] as const) : []),
@@ -48,12 +51,32 @@ export function LockedDrop({ post }: { post: IgPost }) {
         </div>
       </div>
       <div className="glass grid gap-4 p-6 sm:p-7 md:sticky md:top-24">
-        <div>
-          <h2 className="text-3xl">Unlock it, free</h2>
-          <p className="mt-1 text-secondary">One tap with Google, or just your email. It opens right here.</p>
-        </div>
-        <GoogleButton next={`/ig/${post.slug}`} track="ig-unlock-google" consentText={GOOGLE_LEAD_CONSENT_TEXT} asLead />
-        <LeadForm cta="Unlock this drop" dividerAbove />
+        {member ? (
+          <>
+            <div>
+              <h2 className="text-3xl">Unlock it, free</h2>
+              <p className="mt-1 text-secondary">
+                This drop is for members. Create a free account (or sign in) and you come straight back here, unlocked.
+              </p>
+            </div>
+            <GoogleButton next={`/ig/${post.slug}`} track={`ig-member-google-${post.slug}`} consentText={SIGNUP_CONSENT_TEXT} />
+            <Link href={`/signup?next=${back}`} data-track={`ig-member-signup-${post.slug}`} className="pill-coral text-center">
+              Create a free account
+            </Link>
+            <Link href={`/login?next=${back}`} data-track={`ig-member-login-${post.slug}`} className="text-link text-center">
+              I already have an account
+            </Link>
+          </>
+        ) : (
+          <>
+            <div>
+              <h2 className="text-3xl">Unlock it, free</h2>
+              <p className="mt-1 text-secondary">One tap with Google, or just your email. It opens right here.</p>
+            </div>
+            <GoogleButton next={`/ig/${post.slug}`} track="ig-unlock-google" consentText={GOOGLE_LEAD_CONSENT_TEXT} asLead />
+            <LeadForm cta="Unlock this drop" dividerAbove />
+          </>
+        )}
       </div>
     </div>
   );

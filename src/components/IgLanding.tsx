@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GoogleButton, googleEnabled } from "@/components/GoogleButton";
+import { NewsletterInline } from "@/components/NewsletterInline";
 import { PuzzleMark } from "@/components/PuzzleMark";
 import { Reveal } from "@/components/Reveal";
 import { SIGNUP_CONSENT_TEXT } from "@/lib/consent";
@@ -91,6 +92,24 @@ function CopyPrompt({
   );
 }
 
+function DownloadFile({ content, filename, track }: { content: string; filename: string; track: string }) {
+  function download() {
+    const url = URL.createObjectURL(new Blob([content], { type: "text/markdown;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return (
+    <button type="button" className="pill-coral" data-track={track} onClick={download}>
+      Download {filename}
+    </button>
+  );
+}
+
 export function IgLanding({ post, signedIn = false }: { post: IgPost; signedIn?: boolean }) {
   const pathname = usePathname();
 
@@ -138,14 +157,32 @@ export function IgLanding({ post, signedIn = false }: { post: IgPost; signedIn?:
 
         {post.skillFile ? (
           <Reveal className="mt-14" delay={0.05}>
-            <h2 className="text-2xl">The skill from the reel</h2>
+            <h2 className="text-2xl">{post.skillFile.title ?? "The skill from the reel"}</h2>
             <p className="mt-2 text-sm text-secondary">
               <code className="prompt-path">{post.skillFile.path}</code>
             </p>
             <pre className="prompt-block prompt-file">{post.skillFile.content}</pre>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap gap-3">
+              <DownloadFile
+                content={post.skillFile.content}
+                filename={post.skillFile.path.split("/").pop() || "SKILL.md"}
+                track={`ig-download-skillmd-${post.slug}`}
+              />
               <CopyPrompt text={post.skillFile.content} label="Copy SKILL.md" track="ig-copy-skillmd" />
             </div>
+            {post.skillFile.howToUse?.length ? (
+              <>
+                <p className="mt-6 text-sm font-semibold text-secondary">How to use it</p>
+                <ul className="mt-2 grid max-w-xl gap-2">
+                  {post.skillFile.howToUse.map((step) => (
+                    <li key={step} className="flex gap-3">
+                      <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-mint" />
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </Reveal>
         ) : null}
 
@@ -215,6 +252,16 @@ export function IgLanding({ post, signedIn = false }: { post: IgPost; signedIn?:
             ))}
           </ul>
         </Reveal>
+
+        {signedIn ? (
+          <Reveal className="mt-14" delay={0.05}>
+            <h2 className="text-2xl">Get the next drop by email</h2>
+            <p className="mt-2 max-w-xl text-secondary">One short email when a new reel and its drop go up. Unsubscribe any time.</p>
+            <div className="mt-4 max-w-xl">
+              <NewsletterInline signedIn />
+            </div>
+          </Reveal>
+        ) : null}
 
         <Reveal className="mt-14" delay={0.05}>
           <h2 className="text-2xl">Keep going</h2>

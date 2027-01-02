@@ -28,6 +28,7 @@ node tests/e2e/session.mjs       # start the app with APP_SECRET=e2e-session-sec
 node tests/unit/idle.test.mjs
 node tests/e2e/audience.mjs      # run after regression: it needs the leads that suite saves
 node tests/e2e/interactive.mjs   # challenge player, challenge list and the lesson quest
+node tests/e2e/drops.mjs         # members-only reel drop (/ig/break): locked when signed out or with a lead cookie, sign-up returns to it, file download
 node tests/unit/content.test.mjs
 # no browser installed? CHROMIUM=/path/to/chromium node tests/e2e/...
 # audience.mjs also starts a stand-in mail server on port 4010; start the app with

@@ -1,0 +1,242 @@
+{
+ "attention": {
+  "river-money": 0.49,
+  "money-loan": 0.83,
+  "river-loan": 0.43,
+  "top_words_bank_looks_at": {
+   "river": [
+    [
+     "river",
+     0.064
+    ],
+    [
+     "water",
+     0.027
+    ],
+    [
+     "i",
+     0.026
+    ],
+    [
+     "the",
+     0.016
+    ]
+   ],
+   "money": [
+    [
+     "deposit",
+     0.032
+    ],
+    [
+     "salary",
+     0.031
+    ],
+    [
+     "i",
+     0.023
+    ],
+    [
+     "to",
+     0.021
+    ]
+   ],
+   "loan": [
+    [
+     "loan",
+     0.043
+    ],
+    [
+     "the",
+     0.026
+    ],
+    [
+     "gave",
+     0.022
+    ],
+    [
+     "father",
+     0.022
+    ]
+   ]
+  }
+ },
+ "prediction": {
+  "Hyderabad is famous for its": [
+   [
+    "high",
+    1.2
+   ],
+   [
+    "many",
+    1.0
+   ],
+   [
+    "beautiful",
+    0.9
+   ],
+   [
+    "unique",
+    0.8
+   ],
+   [
+    "rich",
+    0.7
+   ]
+  ],
+  "My mother made biryani for": [
+   [
+    "me",
+    28.4
+   ],
+   [
+    "her",
+    10.3
+   ],
+   [
+    "us",
+    9.4
+   ],
+   [
+    "my",
+    5.8
+   ],
+   [
+    "the",
+    4.8
+   ]
+  ],
+  "Every student in Ameerpet wants a": [
+   [
+    "job",
+    5.6
+   ],
+   [
+    "place",
+    4.2
+   ],
+   [
+    "good",
+    3.0
+   ],
+   [
+    "better",
+    1.9
+   ],
+   [
+    "new",
+    1.7
+   ]
+  ]
+ },
+ "temperature": {
+  "0.2": [
+   [
+    "high",
+    50.9
+   ],
+   [
+    "many",
+    21.1
+   ],
+   [
+    "beautiful",
+    11.7
+   ],
+   [
+    "unique",
+    6.3
+   ],
+   [
+    "rich",
+    4.1
+   ]
+  ],
+  "1.0": [
+   [
+    "high",
+    1.2
+   ],
+   [
+    "many",
+    1.0
+   ],
+   [
+    "beautiful",
+    0.9
+   ],
+   [
+    "unique",
+    0.8
+   ],
+   [
+    "rich",
+    0.7
+   ]
+  ],
+  "2.0": [
+   [
+    "high",
+    0.1
+   ],
+   [
+    "many",
+    0.1
+   ],
+   [
+    "beautiful",
+    0.1
+   ],
+   [
+    "unique",
+    0.1
+   ],
+   [
+    "rich",
+    0.1
+   ]
+  ]
+ },
+ "temperature_samples": {
+  "0.2": [
+   "many restaurants, shops and bars",
+   "high-quality food and drink",
+   "many restaurants, but it is"
+  ],
+  "1.5": [
+   "well-watered restaurants along",
+   "open riverbed – there was",
+   "many green centres and high growth"
+  ]
+ },
+ "hallucination": {
+  "The first person to walk on the Moon was": [
+   [
+    "a",
+    6.6
+   ],
+   [
+    "the",
+    4.2
+   ],
+   [
+    "Neil",
+    2.1
+   ]
+  ],
+  "The first Telugu person to walk on Mars was": [
+   [
+    "a",
+    7.3
+   ],
+   [
+    "the",
+    2.9
+   ],
+   [
+    "Dr",
+    2.2
+   ]
+  ]
+ },
+ "context_window_gpt2_tokens": 1024
+}

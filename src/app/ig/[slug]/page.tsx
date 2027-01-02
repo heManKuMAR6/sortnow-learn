@@ -6,6 +6,7 @@ import { LockedDrop } from "@/components/LockedDrop";
 import { getIgPost, igPosts } from "@/lib/ig-posts";
 import { isSupabaseConfigured } from "@/lib/env";
 import { isLeadUnlocked, LEAD_COOKIE } from "@/lib/lead-cookie";
+import { getCurrentUser } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 
 type Params = { slug: string };
@@ -29,6 +30,11 @@ export default async function IgPostPage({ params }: { params: Promise<Params> }
   const { slug } = await params;
   const post = getIgPost(slug);
   if (!post) notFound();
+  if (post.gate === "member") {
+    // Members-only drops: rendered only for a signed-in account. A lead cookie is not enough.
+    const user = await getCurrentUser();
+    return user ? <IgLanding post={post} signedIn /> : <LockedDrop post={post} />;
+  }
   // Open for anyone who left their details here, or who is signed in.
   const leadOk = isLeadUnlocked((await cookies()).get(LEAD_COOKIE)?.value);
   const signedIn = await isSignedIn();
